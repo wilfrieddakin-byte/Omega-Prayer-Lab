@@ -1143,6 +1143,18 @@
       setLanguage('fr');
     }
 
+    const playStoreLink = document.getElementById('play-store-link');
+    playStoreLink.addEventListener('click', (e) => {
+      if (playStoreLink.getAttribute('href') === '#google-play') e.preventDefault();
+    });
+    fetch('/public/config', { cache: 'no-cache' })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        const url = String(data?.playStoreUrl || '').trim();
+        if (/^https?:\/\/\S+$/i.test(url)) playStoreLink.href = url;
+      })
+      .catch(() => {});
+
     if (window.location.hash === '#terms') {
       openLegalModal('terms');
     } else if (window.location.hash === '#privacy' || window.location.hash === '#legal') {

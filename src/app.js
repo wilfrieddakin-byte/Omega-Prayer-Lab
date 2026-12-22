@@ -30,6 +30,15 @@ app.use('/api/v1', require('./appApi'));
 app.use('/admin', require('./adminApi'));
 app.get('/health', (req, res) => res.json({ ok: true }));
 
+// Public read-only landing page configuration (currently only the Google Play link)
+app.get('/public/config', wrap((req, res) => {
+  const row = db.prepare("SELECT value FROM settings WHERE key='playStoreUrl'").get();
+  const raw = String(row?.value || '').trim();
+  const playStoreUrl = /^https?:\/\/\S+$/i.test(raw) ? raw : '';
+  res.set({ 'Cache-Control': 'no-cache' });
+  res.json({ playStoreUrl });
+}));
+
 // Public read-only listing of published legal documents for the landing page
 app.get('/public/legal', wrap((req, res) => {
   const rows = db.prepare(`SELECT doc_type, lang, published_json FROM legal_documents
