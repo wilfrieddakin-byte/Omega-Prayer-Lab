@@ -1,0 +1,1163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Omega Prayer Backend Manager</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;charset=utf-8,%3Csvg%20width=%22464%22%20height=%22464%22%20viewBox=%220%200%20464%20464%22%20fill=%22none%22%20xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cg%20clip-path=%22url(%23clip0_12_65)%22%3E%3Cpath%20d=%22M356%200H108C48.3532%200%200%2048.3532%200%20108V356C0%20415.647%2048.3532%20464%20108%20464H356C415.647%20464%20464%20415.647%20464%20356V108C464%2048.3532%20415.647%200%20356%200Z%22%20fill=%22%23B0A488%22/%3E%3Cpath%20d=%22M225%20283.43C225%20295.43%20222%20306.43%20215%20313.43L170.35%20370.5C160.82%20382.68%20142.87%20384.02%20131.64%20373.38C121.93%20364.18%20120.69%20349.14%20128.78%20338.48L169%20285.43C167%20263.43%20168%20243.43%20173%20223.43L203%20107.43C207%2093.43%20214%2083.43%20225%2083.43V283.43Z%22%20stroke-width=%229%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%20stroke=%22%23FFFBF0%22/%3E%3Cpath%20d=%22M192.75%20243.58L199.32%20194.32C203.32%20174.32%20207.01%20159.44%20225.01%20159.44%22%20stroke-width=%229%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%20stroke=%22%23FFFBF0%22/%3E%3Cpath%20d=%22M239%2083.43C250%2083.43%20257%2093.43%20261%20107.43L291%20223.43C296%20243.43%20297%20263.43%20295%20285.43L335.22%20338.48C343.3%20349.14%20342.07%20364.18%20332.36%20373.38C321.13%20384.02%20303.18%20382.68%20293.65%20370.5L249%20313.43C242%20306.43%20239%20295.43%20239%20283.43V83.43Z%22%20stroke-width=%229%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%20stroke=%22%23FFFBF0%22/%3E%3Cpath%20d=%22M239%20159.43C257%20159.43%20260.69%20174.31%20264.69%20194.31L271.26%20243.57%22%20stroke-width=%229%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%20stroke=%22%23FFFBF0%22/%3E%3C/g%3E%3Cdefs%3E%3CclipPath%20id=%22clip0_12_65%22%3E%3Crect%20width=%22464%22%20height=%22464%22%20fill=%22white%22/%3E%3C/clipPath%3E%3C/defs%3E%3C/svg%3E">
+<meta name="claude:search" content="Omega Prayer Backend Manager is an admin interface for mobile apps. Administrators see a dashboard with purchases, donations and registrations filtered by date range, and manage prayers, daily Bible citations, campaigns, legal documents in French and English, and administrators, with draft and publish. Similar to a lightweight CMS.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root{
+  /* Brand Palette: #281E08, #463818, #B0A488, #FFFBF0 */
+  --ink:#281E08;
+  --bg:#FFFBF0;
+  --sf:#F8F3E6;
+  --sf-sub:#F2ECDC;
+  --line:rgba(70,56,24,.14);
+  --tx:#281E08;
+  --mu:#6F634A;
+  --ac:#463818;
+  --ac-hover:#281E08;
+  --ac-active:#1C1505;
+  --ac-tx:#FFFBF0;
+  --gold:#B0A488;
+  --pie-view:#B0A488;
+  --pie-view-rest:#E8E0CE;
+  --pie-click:#281E08;
+  --pie-click-rest:#B0A488;
+  --ok:#2B593F;
+  --okb:#E3EFE7;
+  --wn:#6E5111;
+  --wnb:#F5ECD6;
+  --dr:#5B5240;
+  --drb:#EAE3D2;
+  --bad:#8B2C22;
+  --badb:#F6DFDC;
+  --side:#281E08;
+  --sidetx:#E5DEC9;
+  /* Harmonized control tokens: input height === button height */
+  --ctl-h:42px;
+  --ctl-bg:#FFFFFF;
+  --ctl-border:rgba(70,56,24,.22);
+  --ctl-border-hover:rgba(70,56,24,.48);
+  --ctl-focus-ring:rgba(70,56,24,.18);
+  --ctl-disabled-bg:#EFE9D9;
+  --ctl-disabled-tx:#8E8268;
+  --select-arrow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23463818' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  --r:8px;
+  --r-lg:12px;
+  --sidebar-w:236px;
+}
+@media(prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#1A1407;
+    --sf:#241C0B;
+    --sf-sub:#2E240F;
+    --line:rgba(176,164,136,.16);
+    --tx:#FFFBF0;
+    --mu:#BEB297;
+    --ac:#B0A488;
+    --ac-hover:#C9BFA5;
+    --ac-active:#9E9276;
+    --ac-tx:#281E08;
+    --gold:#B0A488;
+    --pie-view:#B0A488;
+    --pie-view-rest:#3A2F15;
+    --pie-click:#FFFBF0;
+    --pie-click-rest:#5A4922;
+    --ok:#88C8A1;
+    --okb:#1E3326;
+    --wn:#E3C27B;
+    --wnb:#3A2E12;
+    --dr:#CFC5AE;
+    --drb:#352B14;
+    --bad:#EFA39A;
+    --badb:#401F1B;
+    --side:#140F04;
+    --sidetx:#E5DEC9;
+    --ctl-bg:#1D1607;
+    --ctl-border:rgba(176,164,136,.28);
+    --ctl-border-hover:#B0A488;
+    --ctl-focus-ring:rgba(176,164,136,.26);
+    --ctl-disabled-bg:#2A210D;
+    --ctl-disabled-tx:#867A5E;
+    --select-arrow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23B0A488' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#1A1407;
+  --sf:#241C0B;
+  --sf-sub:#2E240F;
+  --line:rgba(176,164,136,.16);
+  --tx:#FFFBF0;
+  --mu:#BEB297;
+  --ac:#B0A488;
+  --ac-hover:#C9BFA5;
+  --ac-active:#9E9276;
+  --ac-tx:#281E08;
+  --gold:#B0A488;
+  --pie-view:#B0A488;
+  --pie-view-rest:#3A2F15;
+  --pie-click:#FFFBF0;
+  --pie-click-rest:#5A4922;
+  --ok:#88C8A1;
+  --okb:#1E3326;
+  --wn:#E3C27B;
+  --wnb:#3A2E12;
+  --dr:#CFC5AE;
+  --drb:#352B14;
+  --bad:#EFA39A;
+  --badb:#401F1B;
+  --side:#140F04;
+  --sidetx:#E5DEC9;
+  --ctl-bg:#1D1607;
+  --ctl-border:rgba(176,164,136,.28);
+  --ctl-border-hover:#B0A488;
+  --ctl-focus-ring:rgba(176,164,136,.26);
+  --ctl-disabled-bg:#2A210D;
+  --ctl-disabled-tx:#867A5E;
+  --select-arrow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23B0A488' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+}
+
+*{box-sizing:border-box}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px);-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  min-height:100%;
+  background:var(--bg);
+  color:var(--tx);
+  font:15px/1.5 "Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  display:grid;
+  grid-template-columns:var(--sidebar-w) minmax(0,1fr);
+}
+h1,h2,h3{font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-weight:600;margin:0;letter-spacing:-.01em}
+h1{font-size:32px;line-height:1.15}
+h2{font-size:19px;line-height:1.25}
+h3{font-size:16px}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+[hidden]{display:none!important}
+:focus-visible{outline:none;box-shadow:0 0 0 3px var(--ctl-focus-ring)}
+
+/* ===== Sidebar (Minimal, No Lines) ===== */
+nav{
+  background:var(--side);
+  color:var(--sidetx);
+  padding:28px 16px 20px;
+  position:sticky;
+  top:0;
+  height:100vh;
+  display:flex;
+  flex-direction:column;
+  overflow:auto;
+}
+nav .brand{
+  font:600 19px/1.2 "Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  color:#FFFBF0;
+  padding:0 12px 26px;
+}
+nav .brand small{
+  display:block;
+  font:400 12px/1.4 "Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  color:#B0A488;
+  margin-top:4px;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+nav .menu-toggle,nav .nav-scrim{display:none}
+nav .nav-drawer{
+  display:flex;
+  flex-direction:column;
+  flex:1;
+  min-height:0;
+  gap:2px;
+}
+nav a{
+  display:flex;
+  align-items:center;
+  min-height:var(--ctl-h);
+  padding:0 12px;
+  border-radius:var(--r);
+  color:inherit;
+  text-decoration:none;
+  font-size:14px;
+  font-weight:500;
+  transition:background-color .14s ease,color .14s ease;
+}
+nav a:hover{background:rgba(255,251,240,.07);color:#FFFBF0}
+nav a.on{
+  background:rgba(176,164,136,.18);
+  color:#FFFBF0;
+  font-weight:600;
+}
+.logout{
+  width:100%;
+  height:var(--ctl-h);
+  margin-top:auto;
+  padding:0 14px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  border:0;
+  border-radius:var(--r);
+  background:rgba(255,251,240,.08);
+  color:#FFFBF0;
+  font-size:14px;
+  font-weight:600;
+  transition:background-color .14s ease;
+}
+.logout:hover{background:rgba(176,164,136,.22)}
+
+/* ===== Main Canvas ===== */
+main{
+  padding:36px 44px 72px;
+  width:100%;
+  max-width:1180px;
+  min-width:0;
+  margin:0 auto;
+}
+.head{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-end;
+  gap:16px;
+  flex-wrap:wrap;
+  margin-bottom:26px;
+}
+.head p{margin:4px 0 0;color:var(--mu);font-size:13px}
+
+/* ===== Harmonized Buttons (height === --ctl-h, Flat Minimal) ===== */
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  height:var(--ctl-h);
+  min-width:84px;
+  padding:0 16px;
+  border:1px solid var(--ctl-border);
+  background:transparent;
+  color:var(--tx);
+  border-radius:var(--r);
+  font-size:14px;
+  font-weight:600;
+  line-height:1;
+  white-space:nowrap;
+  transition:background-color .14s ease,border-color .14s ease,color .14s ease;
+}
+.btn:hover:not(:disabled){
+  background:var(--sf-sub);
+  border-color:var(--ctl-border-hover);
+}
+.btn:active:not(:disabled){opacity:.88}
+.btn.pri{
+  background:var(--ac);
+  border-color:var(--ac);
+  color:var(--ac-tx);
+}
+.btn.pri:hover:not(:disabled){
+  background:var(--ac-hover);
+  border-color:var(--ac-hover);
+  color:var(--ac-tx);
+}
+.btn.danger{
+  background:transparent;
+  border-color:transparent;
+  color:var(--bad);
+}
+.btn.danger:hover:not(:disabled){
+  background:var(--badb);
+}
+.btn:disabled{opacity:.48;cursor:not-allowed}
+
+/* ===== Harmonized Inputs (height === --ctl-h) ===== */
+label{
+  display:block;
+  font-weight:600;
+  font-size:12px;
+  color:var(--mu);
+  margin:0 0 6px;
+}
+input:not([type="checkbox"]):not([type="radio"]),
+select{
+  width:100%;
+  height:var(--ctl-h);
+  padding:0 12px;
+  border:1px solid var(--ctl-border);
+  background:var(--ctl-bg);
+  color:var(--tx);
+  border-radius:var(--r);
+  font-size:14px;
+  line-height:1.2;
+  transition:border-color .14s ease,box-shadow .14s ease;
+}
+textarea{
+  width:100%;
+  min-height:88px;
+  padding:10px 12px;
+  border:1px solid var(--ctl-border);
+  background:var(--ctl-bg);
+  color:var(--tx);
+  border-radius:var(--r);
+  font-size:14px;
+  line-height:1.45;
+  resize:vertical;
+  transition:border-color .14s ease,box-shadow .14s ease;
+}
+select{
+  appearance:none;
+  -webkit-appearance:none;
+  padding-right:36px;
+  background-image:var(--select-arrow);
+  background-repeat:no-repeat;
+  background-position:right 11px center;
+  background-size:16px 16px;
+  cursor:pointer;
+}
+input[type="number"],input[type="date"]{font-variant-numeric:tabular-nums}
+input[type="file"]{
+  display:flex;
+  align-items:center;
+  padding:4px 10px 4px 4px;
+  font-size:13px;
+  color:var(--mu);
+  cursor:pointer;
+  overflow:hidden;
+}
+input[type="file"]::file-selector-button{
+  height:calc(var(--ctl-h) - 10px);
+  padding:0 12px;
+  margin-right:10px;
+  border:0;
+  border-radius:6px;
+  background:var(--sf-sub);
+  color:var(--tx);
+  font:inherit;
+  font-size:13px;
+  font-weight:600;
+  cursor:pointer;
+}
+input:not([type="checkbox"]):not([type="radio"]):hover:not(:disabled):not(:focus),
+select:hover:not(:disabled):not(:focus),
+textarea:hover:not(:disabled):not(:focus){
+  border-color:var(--ctl-border-hover);
+}
+input:not([type="checkbox"]):not([type="radio"]):focus,
+select:focus,
+textarea:focus{
+  outline:none;
+  border-color:var(--ac);
+  box-shadow:0 0 0 3px var(--ctl-focus-ring);
+}
+input:disabled,select:disabled,textarea:disabled{
+  background:var(--ctl-disabled-bg);
+  color:var(--ctl-disabled-tx);
+  border-color:transparent;
+  cursor:not-allowed;
+}
+input[type="checkbox"],input[type="radio"]{
+  width:16px;
+  height:16px;
+  margin:0;
+  accent-color:var(--ac);
+  cursor:pointer;
+  flex-shrink:0;
+}
+
+/* ===== Filters & Actions (Open, No Box) ===== */
+.filters{
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+  align-items:flex-end;
+  padding:0!important;
+  background:transparent!important;
+  margin-bottom:28px;
+}
+.filters>div{min-width:162px;flex:0 1 180px}
+.filters>div:last-child{
+  display:flex;
+  gap:8px;
+  flex:1 1 auto;
+  min-width:260px;
+}
+.dash-actions{display:flex;align-items:center;gap:8px;margin-left:auto}
+.export-wrap{position:relative}
+.export-menu{
+  position:absolute;
+  z-index:25;
+  top:calc(100% + 6px);
+  right:0;
+  width:min(300px,calc(100vw - 28px));
+  max-height:min(70vh,520px);
+  overflow:auto;
+  background:var(--ctl-bg);
+  border-radius:var(--r-lg);
+  box-shadow:0 12px 32px rgba(40,30,8,.16);
+  padding:8px;
+}
+.export-menu[hidden]{display:none}
+.export-period{padding:8px 10px;color:var(--mu);font-size:12px;margin-bottom:4px}
+.export-group{padding:10px 10px 4px;color:var(--mu);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.05em}
+.export-item{
+  display:flex;
+  align-items:center;
+  width:100%;
+  min-height:36px;
+  border:0;
+  text-align:left;
+  background:transparent;
+  color:var(--tx);
+  padding:6px 10px;
+  border-radius:6px;
+  font:inherit;
+  font-size:13px;
+}
+.export-item:hover{background:var(--sf-sub)}
+
+/* ===== Open Minimal Layout: No Unnecessary Containers or Lines ===== */
+.tiles{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:16px;
+  margin:0 0 36px;
+}
+.tile{
+  background:var(--sf);
+  border-radius:var(--r-lg);
+  padding:18px 20px;
+}
+.tile span{color:var(--mu);font-size:12px;font-weight:500}
+.tile b{
+  display:block;
+  font:600 30px/1.15 "Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  margin-top:6px;
+  font-variant-numeric:tabular-nums;
+}
+.panel{
+  background:transparent;
+  padding:0;
+  margin-bottom:38px;
+}
+.panel h2{margin-bottom:6px}
+.panel .head{margin-bottom:14px}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:collapse;min-width:580px}
+th{
+  text-align:left;
+  font-size:11px;
+  text-transform:uppercase;
+  letter-spacing:.05em;
+  color:var(--mu);
+  font-weight:600;
+  padding:0 12px 12px;
+}
+td{
+  padding:14px 12px;
+  border-top:1px solid var(--line);
+  vertical-align:middle;
+  font-size:14px;
+}
+tr.click{cursor:pointer;transition:background-color .12s ease}
+tr.click:hover td{background:var(--sf)}
+.chip{
+  display:inline-flex;
+  align-items:center;
+  padding:3px 9px;
+  border-radius:99px;
+  font-size:12px;
+  font-weight:600;
+  line-height:1.3;
+  white-space:nowrap;
+}
+.published,.verified{background:var(--okb);color:var(--ok)}
+.draft{background:var(--drb);color:var(--dr)}
+.unpublished,.pending{background:var(--wnb);color:var(--wn)}
+.failed{background:var(--badb);color:var(--bad)}
+.empty{padding:28px 0;color:var(--mu);font-size:14px}
+
+/* ===== Rankings & Charts ===== */
+svg text{fill:var(--mu);font-size:10px}
+.rank-row{
+  display:grid;
+  grid-template-columns:minmax(140px,1.25fr) 3fr minmax(140px,auto);
+  gap:16px;
+  align-items:center;
+  padding:10px 0;
+  font-size:14px;
+}
+.rank-track{background:var(--sf-sub);border-radius:99px;height:8px;overflow:hidden}
+.rank-track>div{height:100%;border-radius:99px;background:var(--ac)}
+.age-row.not-provided{color:var(--mu)}
+.age-row.not-provided .rank-track>div{background:var(--gold)}
+
+/* ===== Campaign Donut Charts (Minimal, No Nested Boxes) ===== */
+.campaign-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+  gap:28px;
+  margin-top:16px;
+}
+.campaign-card{padding:0}
+.campaign-card h3{font-size:17px;margin:0 0 14px}
+.campaign-donut-row{
+  display:flex;
+  align-items:center;
+  gap:22px;
+  flex-wrap:wrap;
+}
+.donut-wrap{
+  position:relative;
+  width:128px;
+  height:128px;
+  flex-shrink:0;
+}
+.donut-wrap svg{
+  width:128px;
+  height:128px;
+  display:block;
+  transform:rotate(-90deg);
+}
+.donut-center{
+  position:absolute;
+  inset:0;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  pointer-events:none;
+}
+.donut-center b{
+  font:600 22px/1.1 "Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  color:var(--tx);
+  font-variant-numeric:tabular-nums;
+}
+.donut-center span{
+  font-size:10px;
+  font-weight:600;
+  text-transform:uppercase;
+  letter-spacing:.05em;
+  color:var(--mu);
+  margin-top:2px;
+}
+.donut-stats{
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+  flex:1;
+  min-width:130px;
+}
+.donut-stat{
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:12px;
+}
+.donut-stat-label{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  font-size:13px;
+  font-weight:500;
+  color:var(--mu);
+}
+.donut-stat-val{text-align:right;font-variant-numeric:tabular-nums}
+.donut-stat-val b{display:block;font-size:16px;line-height:1.15;color:var(--tx)}
+.donut-stat-val small{display:block;font-size:11px;color:var(--mu);margin-top:1px}
+.pie-dot{width:9px;height:9px;border-radius:50%;display:inline-block;flex-shrink:0}
+
+/* ===== Dialogs & Forms (Clean, No Extra Dividers) ===== */
+dialog{
+  border:0;
+  border-radius:var(--r-lg);
+  background:var(--bg);
+  color:var(--tx);
+  width:min(580px,94vw);
+  padding:28px;
+  max-height:90vh;
+  overflow:auto;
+  box-shadow:0 24px 60px rgba(40,30,8,.28);
+}
+dialog::backdrop{background:rgba(40,30,8,.46);backdrop-filter:blur(2px)}
+dialog h2{margin-bottom:16px}
+.fg{margin-bottom:16px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.row3{display:grid;grid-template-columns:minmax(0,1fr) 90px 120px;gap:10px;margin-top:8px}
+.acts{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  justify-content:flex-end;
+  margin-top:24px;
+}
+.err{color:var(--bad);font-size:13px;margin-top:6px}
+.err-panel{color:var(--bad);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.hint{color:var(--mu);font-size:13px;margin:2px 0 8px}
+.pv{max-height:96px;max-width:100%;border-radius:var(--r);margin-top:8px}
+fieldset.cond{
+  border:0;
+  border-radius:var(--r);
+  padding:16px;
+  margin:0 0 16px;
+  min-width:0;
+  background:var(--sf);
+}
+.cond legend{font:600 15px "Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:0;margin-bottom:4px}
+.cond p{margin:2px 0 10px}
+.check{display:flex;align-items:center;gap:9px;margin:8px 0;font-weight:500;font-size:14px;color:var(--tx);cursor:pointer}
+.permission-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 14px}
+.key-result{background:var(--sf);border-radius:var(--r);padding:14px}
+.key-result code{display:block;overflow-wrap:anywhere;padding:10px 12px;margin:8px 0 10px;background:var(--ctl-bg);border-radius:6px;font-size:13px}
+.reset-copy{white-space:pre-line;font-size:14px;color:var(--mu);margin-bottom:16px}
+
+/* ===== Toast & Login ===== */
+#toast{
+  position:fixed;
+  bottom:calc(20px + env(safe-area-inset-bottom,0px));
+  left:50%;
+  transform:translateX(-50%);
+  background:var(--ink);
+  color:#FFFBF0;
+  padding:10px 18px;
+  border-radius:var(--r);
+  font-size:14px;
+  font-weight:500;
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .2s ease;
+  z-index:80;
+}
+#toast.show{opacity:1}
+.login-mode{display:block}
+.login-mode #nav{display:none}
+.login-mode main{max-width:none;padding:0}
+.login-wrap{min-height:100vh;display:grid;place-items:center;padding:24px;background:var(--bg)}
+.login-card{width:min(380px,100%);padding:0;background:transparent}
+.login-card h1{margin-top:16px;font-size:32px}
+.brand-mark{
+  display:grid;
+  place-items:center;
+  width:46px;
+  height:46px;
+  border-radius:50%;
+  background:var(--ink);
+  color:#FFFBF0;
+  font:600 26px "Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+.login-card .fg{margin-top:16px}
+.login-card .btn.pri{width:100%;margin-top:12px}
+
+/* ===== Tablet / Medium Desktop ===== */
+@media(max-width:1040px){
+  .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+  main{padding:28px 28px 60px}
+}
+
+/* ===== Mobile Layout + Floating Hover Hamburger Menu ===== */
+@media(max-width:800px){
+  :root{--ctl-h:44px}
+  body{display:block}
+  nav{
+    position:sticky;
+    top:0;
+    z-index:50;
+    height:auto;
+    min-height:60px;
+    padding:10px 16px;
+    padding-top:calc(10px + env(safe-area-inset-top,0px));
+    display:flex;
+    flex-direction:row;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    overflow:visible;
+  }
+  nav .brand{padding:0;font-size:18px;min-width:0;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  nav .brand small{font-size:11px;margin-top:1px}
+  nav .menu-toggle{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    width:var(--ctl-h);
+    height:var(--ctl-h);
+    flex-shrink:0;
+    border:0;
+    border-radius:var(--r);
+    background:transparent;
+    color:#FFFBF0;
+    font-size:24px;
+    line-height:1;
+    padding:0;
+  }
+  nav .menu-toggle:hover,nav.menu-open .menu-toggle{background:transparent;color:#B0A488}
+  nav .nav-scrim{display:none;position:fixed;inset:0;background:rgba(40,30,8,.36);z-index:48}
+  nav.menu-open .nav-scrim{display:block}
+  nav .nav-drawer{
+    position:fixed;
+    top:calc(62px + env(safe-area-inset-top,0px));
+    right:12px;
+    width:min(264px,calc(100vw - 24px));
+    max-height:calc(100dvh - 82px - env(safe-area-inset-top,0px));
+    overflow:auto;
+    background:var(--side);
+    border-radius:var(--r-lg);
+    padding:8px;
+    box-shadow:0 18px 44px rgba(40,30,8,.35);
+    z-index:60;
+    opacity:0;
+    visibility:hidden;
+    transform:translateY(-6px) scale(.98);
+    transform-origin:top right;
+    transition:opacity .15s ease,transform .15s ease,visibility .15s ease;
+  }
+  nav.menu-open .nav-drawer{opacity:1;visibility:visible;transform:translateY(0) scale(1)}
+  @media(hover:hover){
+    nav:hover .nav-drawer{opacity:1;visibility:visible;transform:translateY(0) scale(1)}
+  }
+  nav a{min-height:var(--ctl-h);padding:0 14px}
+  nav .logout{margin-top:8px}
+  main{padding:22px 16px 56px;max-width:none}
+  .head{align-items:flex-start;gap:12px;margin-bottom:20px}
+  .dash-actions{margin-left:0;width:100%}
+  .dash-actions .export-wrap{flex:1}
+  .dash-actions .btn{width:100%}
+  .dash-actions #reset-stats{width:auto;min-width:92px}
+  .export-menu{left:0;right:auto;width:min(300px,calc(100vw - 32px))}
+  .filters{gap:10px;margin-bottom:22px}
+  .filters>div{min-width:calc(50% - 5px);flex:1 1 calc(50% - 5px)}
+  .filters>div:last-child{min-width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .filters>div:last-child .btn{width:100%;min-width:0;padding:0 8px}
+  .campaign-grid{grid-template-columns:1fr;gap:22px}
+  .row{grid-template-columns:1fr;gap:0}
+  .row3{grid-template-columns:minmax(0,1fr) 74px 104px;gap:8px}
+  .rank-row{grid-template-columns:1fr auto;gap:8px 12px}
+  .rank-track{grid-column:1/-1;grid-row:2}
+  .permission-grid{grid-template-columns:1fr}
+  dialog{width:calc(100vw - 20px);padding:22px 18px;max-height:calc(100dvh - 28px)}
+  .acts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .acts .btn{width:100%;min-width:0;margin-right:0!important}
+  .acts .btn.pri{grid-column:1/-1}
+}
+
+/* ===== Small Phones ===== */
+@media(max-width:480px){
+  h1{font-size:26px}
+  h2{font-size:18px}
+  .tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:28px}
+  .tile{padding:14px 16px}
+  .tile b{font-size:24px}
+  .panel{margin-bottom:30px}
+  .campaign-donut-row{gap:16px}
+  .donut-wrap,.donut-wrap svg{width:108px;height:108px}
+  .donut-center b{font-size:19px}
+  .row3{grid-template-columns:minmax(0,1fr) 68px 94px;gap:6px}
+  .row3 input,.row3 select{padding-left:8px;padding-right:8px}
+  .row3 select{padding-right:26px;background-position:right 6px center}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* ===== Upload Button (Replaces clipping native file input) ===== */
+.file-ctrl{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  min-width:0;
+}
+.file-input-hidden{
+  position:absolute;
+  width:1px;
+  height:1px;
+  padding:0;
+  margin:-1px;
+  overflow:hidden;
+  clip:rect(0,0,0,0);
+  white-space:nowrap;
+  border:0;
+}
+.file-btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  height:var(--ctl-h);
+  padding:0 16px;
+  margin:0;
+  flex-shrink:0;
+  cursor:pointer;
+  color:var(--tx);
+  font-size:14px;
+  font-weight:600;
+}
+.file-input-hidden:focus-visible + .file-btn{
+  box-shadow:0 0 0 3px var(--ctl-focus-ring);
+  border-color:var(--ac);
+}
+.file-name{
+  font-size:13px;
+  color:var(--mu);
+  min-width:0;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+
+/* ===== Dialog Structure: Always-on-top header + scrollable body ===== */
+dialog{padding:0;overflow:hidden}
+dialog[open]{display:flex;flex-direction:column}
+dialog>form{display:flex;flex-direction:column;flex:1;min-height:0;overflow:hidden}
+.dlg-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  flex-shrink:0;
+  padding:18px 24px 14px;
+  background:var(--bg);
+}
+.dlg-head h2{margin:0;font-size:21px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dlg-close{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:var(--ctl-h);
+  height:var(--ctl-h);
+  flex-shrink:0;
+  border:0;
+  border-radius:var(--r);
+  background:var(--sf);
+  color:var(--tx);
+  font-size:22px;
+  line-height:1;
+  padding:0;
+}
+.dlg-close:hover{background:var(--sf-sub)}
+.dlg-body{
+  flex:1;
+  min-height:0;
+  overflow-y:auto;
+  -webkit-overflow-scrolling:touch;
+  padding:4px 24px 12px;
+}
+.dlg-foot{
+  flex-shrink:0;
+  padding:12px 24px 20px;
+  background:var(--bg);
+}
+.dlg-foot .acts{margin-top:0}
+
+/* ===== Mobile Overrides: No horizontal table scroll, side-by-side inputs, full-screen dialogs ===== */
+@media(max-width:800px){
+  /* Full-width responsive rows (zero horizontal scroll) */
+  .tw{overflow-x:visible}
+  table{min-width:0;width:100%;display:block}
+  thead{display:none}
+  tbody{display:block;width:100%}
+  tbody tr{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:8px 14px;
+    padding:14px 4px;
+    border-top:1px solid var(--line);
+    width:100%;
+  }
+  tbody tr:first-child{border-top:0}
+  tbody tr td{
+    border:0;
+    padding:0;
+    min-width:0;
+    word-break:break-word;
+    font-size:14px;
+  }
+  tbody tr td:first-child{
+    grid-column:1 / -1;
+    font-size:15px;
+    font-weight:600;
+    margin-bottom:2px;
+  }
+  tbody tr td[data-label]::before{
+    content:attr(data-label);
+    display:block;
+    font-size:11px;
+    font-weight:600;
+    text-transform:uppercase;
+    letter-spacing:.04em;
+    color:var(--mu);
+    margin-bottom:2px;
+  }
+  tbody tr td:first-child::before{display:none}
+  tbody tr td.empty{grid-column:1 / -1;text-align:center;padding:24px 0}
+  tbody tr.click:hover td{background:transparent}
+
+  /* Keep paired inputs side-by-side on mobile */
+  .row{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .row3{grid-template-columns:minmax(0,1fr) 68px 94px;gap:6px}
+
+  /* Full-screen dialog with pinned top header */
+  dialog{
+    width:100vw!important;
+    max-width:100vw!important;
+    height:100dvh!important;
+    max-height:100dvh!important;
+    margin:0!important;
+    border-radius:0!important;
+    box-shadow:none;
+  }
+  .dlg-head{
+    padding:calc(12px + env(safe-area-inset-top,0px)) 16px 12px;
+    background:var(--bg);
+    position:sticky;
+    top:0;
+    z-index:10;
+  }
+  .dlg-body{
+    padding:6px 16px 18px;
+  }
+  .dlg-foot{
+    padding:12px 16px calc(14px + env(safe-area-inset-bottom,0px));
+    background:var(--sf);
+  }
+  .dlg-foot .acts{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:8px;
+    margin-top:0;
+  }
+  .dlg-foot .acts .btn{width:100%;min-width:0;margin-right:0!important}
+  .dlg-foot .acts .btn.pri{grid-column:1/-1}
+}
+
+/* ===== Brand Logo ===== */
+.brand-row{display:flex;align-items:center;gap:11px;min-width:0}
+.brand-logo{width:34px;height:34px;border-radius:9px;display:block;flex-shrink:0;object-fit:contain}
+.brand-text{min-width:0}
+.brand-text-title{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.brand-mark-logo{width:54px;height:54px;border-radius:14px;display:block;object-fit:contain}
+@media(max-width:800px){
+  .brand-logo{width:32px;height:32px;border-radius:8px}
+  .brand-row{gap:9px}
+}
+
+/* ===== Password Show/Hide Toggle ===== */
+.pw-wrap{position:relative;display:flex;align-items:center}
+.pw-wrap>input{padding-right:calc(var(--ctl-h) + 4px)}
+.pw-toggle{
+  position:absolute;
+  right:2px;
+  top:50%;
+  transform:translateY(-50%);
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:calc(var(--ctl-h) - 6px);
+  height:calc(var(--ctl-h) - 6px);
+  border:0;
+  border-radius:6px;
+  background:transparent;
+  color:var(--mu);
+  padding:0;
+  transition:background-color .14s ease,color .14s ease;
+}
+.pw-toggle:hover{background:var(--sf-sub);color:var(--tx)}
+.pw-toggle svg{width:18px;height:18px;display:block}
+.pw-toggle .eye-off{display:none}
+.pw-toggle[aria-pressed="true"] .eye-on{display:none}
+.pw-toggle[aria-pressed="true"] .eye-off{display:block}
+</style>
+</head>
+<body>
+<nav id="nav"></nav>
+<main id="app"></main>
+<dialog id="dlg"></dialog>
+<div id="toast" role="status"></div>
+<script>
+const $=s=>document.querySelector(s);
+const LOGO_SRC="data:image/svg+xml;charset=utf-8,%3Csvg%20width=%22464%22%20height=%22464%22%20viewBox=%220%200%20464%20464%22%20fill=%22none%22%20xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cg%20clip-path=%22url(%23clip0_12_65)%22%3E%3Cpath%20d=%22M356%200H108C48.3532%200%200%2048.3532%200%20108V356C0%20415.647%2048.3532%20464%20108%20464H356C415.647%20464%20464%20415.647%20464%20356V108C464%2048.3532%20415.647%200%20356%200Z%22%20fill=%22%23B0A488%22/%3E%3Cpath%20d=%22M225%20283.43C225%20295.43%20222%20306.43%20215%20313.43L170.35%20370.5C160.82%20382.68%20142.87%20384.02%20131.64%20373.38C121.93%20364.18%20120.69%20349.14%20128.78%20338.48L169%20285.43C167%20263.43%20168%20243.43%20173%20223.43L203%20107.43C207%2093.43%20214%2083.43%20225%2083.43V283.43Z%22%20stroke-width=%229%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%20stroke=%22%23FFFBF0%22/%3E%3Cpath%20d=%22M192.75%20243.58L199.32%20194.32C203.32%20174.32%20207.01%20159.44%20225.01%20159.44%22%20stroke-width=%229%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%20stroke=%22%23FFFBF0%22/%3E%3Cpath%20d=%22M239%2083.43C250%2083.43%20257%2093.43%20261%20107.43L291%20223.43C296%20243.43%20297%20263.43%20295%20285.43L335.22%20338.48C343.3%20349.14%20342.07%20364.18%20332.36%20373.38C321.13%20384.02%20303.18%20382.68%20293.65%20370.5L249%20313.43C242%20306.43%20239%20295.43%20239%20283.43V83.43Z%22%20stroke-width=%229%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%20stroke=%22%23FFFBF0%22/%3E%3Cpath%20d=%22M239%20159.43C257%20159.43%20260.69%20174.31%20264.69%20194.31L271.26%20243.57%22%20stroke-width=%229%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%20stroke=%22%23FFFBF0%22/%3E%3C/g%3E%3Cdefs%3E%3CclipPath%20id=%22clip0_12_65%22%3E%3Crect%20width=%22464%22%20height=%22464%22%20fill=%22white%22/%3E%3C/clipPath%3E%3C/defs%3E%3C/svg%3E";
+const esc=s=>String(s??"").replace(/[&<>\"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'\"':"&quot;"}[c]));
+const fmt=v=>v?new Date(v).toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"}):"–";
+const money=n=>Math.round(Number(n||0)).toLocaleString("fr-FR")+" XOF";
+const chip=s=>`<span class="chip ${esc(s)}">${esc(({published:"Published",draft:"Draft",unpublished:"Unpublished",archived:"Archived"})[s]||s||"–")}</span>`;
+const API="";
+const SECTIONS=["stats","prayers","citations","churches","campaigns","legal","admins","settings"];
+const LABEL={stats:"Dashboard",prayers:"Prayer catalog",citations:"Bible citations",churches:"Churches",campaigns:"Campaigns",legal:"Legal documents",admins:"Administrators",settings:"Settings"};
+const state={token:localStorage.getItem("omega-admin-token")||"",admin:null,route:"",range:{from:new Date(Date.now()-29*864e5).toISOString().slice(0,10),to:new Date().toISOString().slice(0,10)}};
+let dashboardMenuListener=null;
+const applyTheme=theme=>{const selected=theme==="dark"||theme==="light"?theme:"device";if(selected==="device")delete document.documentElement.dataset.theme;else document.documentElement.dataset.theme=selected};
+const initialTheme=localStorage.getItem("omega-admin-theme");if(initialTheme)applyTheme(initialTheme);
+const isAdmin=()=>state.admin?.role==="administrator";
+const can=s=>isAdmin()||state.admin?.permissions?.includes(s);
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove("show"),2400)}
+async function api(path,opt={}){const headers={...(opt.headers||{})};if(state.token)headers.Authorization="Bearer "+state.token;if(opt.body&&!(opt.body instanceof FormData))headers["Content-Type"]="application/json";const r=await fetch(API+path,{...opt,headers});if(r.status===401&&state.token){logout();throw Error("Your session expired. Sign in again.")}if(r.status===204)return null;const d=await r.json().catch(()=>({}));if(!r.ok)throw Error(d.error||`Request failed (${r.status})`);return d}
+function logout(){state.token="";state.admin=null;localStorage.removeItem("omega-admin-token");showLogin()}
+function showLogin(error=""){document.body.classList.add("login-mode");$("#nav").innerHTML="";$("#app").innerHTML=`<section class="login-wrap"><form id="login-form" class="panel login-card"><img class="brand-mark-logo" src="${LOGO_SRC}" alt="Omega Prayer logo"><h1>Omega Prayer</h1><p class="hint">Backend manager · administrator sign in</p><div class="fg"><label for="login-email">Email</label><input id="login-email" type="email" autocomplete="username" required autofocus></div><div class="fg"><label for="login-password">Password</label><div class="pw-wrap"><input id="login-password" type="password" autocomplete="current-password" required><button type="button" class="pw-toggle" data-pw-toggle aria-label="Show password" aria-pressed="false" title="Show password"><svg class="eye-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg><svg class="eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.88 9.88A3 3 0 1 0 14.12 14.12"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c6.5 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.52 13.52 0 0 0 2 12s3.5 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" y1="2" x2="22" y2="22"/></svg></button></div></div><div class="err" id="login-error">${esc(error)}</div><button class="btn pri" type="submit" style="width:100%;margin-top:12px">Sign in</button></form></section>`;$("#login-form").onsubmit=async e=>{e.preventDefault();const b=e.currentTarget.querySelector("button");b.disabled=true;b.textContent="Signing in…";try{const d=await api("/admin/login",{method:"POST",body:JSON.stringify({email:$("#login-email").value,password:$("#login-password").value})});state.token=d.token;localStorage.setItem("omega-admin-token",d.token);state.admin=d.admin;document.body.classList.remove("login-mode");location.hash=can("stats")?"#dashboard":"#"+SECTIONS.find(can);await route()}catch(err){$("#login-error").textContent=err.message;b.disabled=false;b.textContent="Sign in"}}}
+let navMenuBound=false;
+function closeNavMenu(){const n=$("#nav"),m=$(".menu-toggle");if(!n||!n.classList.contains("menu-open"))return;n.classList.remove("menu-open");if(m){m.setAttribute("aria-expanded","false");m.setAttribute("aria-label","Open navigation menu");m.textContent="☰"}}
+function nav(){const r=state.route;const links=SECTIONS.filter(can).map(s=>`<a href="#${s==='stats'?'dashboard':s}" class="${r===s?'on':''}">${LABEL[s]}</a>`).join("");$("#nav").innerHTML=`<div class="brand"><div class="brand-row"><img class="brand-logo" src="${LOGO_SRC}" alt="Omega Prayer logo"><div class="brand-text"><div class="brand-text-title">Omega Prayer</div><small>${esc(state.admin?.name||state.admin?.email||"")}</small></div></div></div><button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false">☰</button><div class="nav-scrim" aria-hidden="true"></div><div class="nav-drawer">${links}<button class="logout" type="button">Sign out</button></div>`;const menu=$(".menu-toggle"),scrim=$(".nav-scrim");menu.onclick=e=>{e.stopPropagation();const open=$("#nav").classList.toggle("menu-open");menu.setAttribute("aria-expanded",String(open));menu.setAttribute("aria-label",open?"Close navigation menu":"Open navigation menu");menu.textContent=open?"×":"☰"};if(scrim)scrim.onclick=closeNavMenu;$("#nav").querySelectorAll("a").forEach(a=>a.onclick=e=>{e.preventDefault();const h=a.getAttribute("href")||"#dashboard";closeNavMenu();if(location.hash!==h)location.hash=h;else route(h.slice(1))});$(".logout").onclick=()=>{closeNavMenu();logout()};if(!navMenuBound){navMenuBound=true;document.addEventListener("click",e=>{if(!e.target.closest("#nav"))closeNavMenu()});document.addEventListener("keydown",e=>{if(e.key==="Escape")closeNavMenu()})}}
+async function route(forced){if(!state.token){showLogin();return}try{if(!state.admin)state.admin=await api("/admin/me")}catch(e){showLogin(e.message);return}document.body.classList.remove("login-mode");const wanted=((typeof forced==="string"?forced:location.hash.slice(1))||(can("stats")?"dashboard":SECTIONS.find(can)||""));state.route=wanted==="dashboard"?"stats":wanted;const section=state.route;if(!can(section)){location.hash=can("stats")?"#dashboard":"#"+(SECTIONS.find(can)||"");return}nav();window.scrollTo(0,0);try{if(section==="stats")await dashboard();else if(section==="churches")await churchesView();else if(section==="settings")await settings();else if(section==="admins")await listAdmins();else await listContent(section)}catch(e){if(!state.token){showLogin();return}$("#app").innerHTML=`<div class="head"><div><h1>${LABEL[section]}</h1></div></div><div class="panel err-panel">${esc(e.message)} <button class="btn" onclick="route()">Retry</button></div>`}}
+addEventListener("hashchange",route);
+function head(title,desc,action=""){return `<div class="head"><div><h1>${title}</h1><p>${desc}</p></div>${action}</div>`}
+function empty(msg){return `<div class="empty">${msg}</div>`}
+function dashboardActions(data){
+  const campaignItems=(data.campaigns?.items||[]).map(x=>`<button class="export-item" type="button" data-export-section="campaign:${esc(x.campaignId)}">${esc(x.name)}</button>`).join("")||'<div class="export-item hint">No campaigns</div>';
+  return `<div class="dash-actions"><div class="export-wrap"><button class="btn pri" id="export-menu-toggle" type="button" aria-expanded="false">Export PDF ▾</button><div class="export-menu" id="export-menu" role="menu" hidden><div class="export-period">Period: ${esc(data.range.from)} – ${esc(data.range.to)}</div><button class="export-item" type="button" data-export-section="all">All statistics</button><div class="export-group">A specific statistic</div><button class="export-item" type="button" data-export-section="revenue">Revenue and donations</button><button class="export-item" type="button" data-export-section="best-selling">Best-selling products</button><button class="export-item" type="button" data-export-section="age-groups">Age groups</button><button class="export-item" type="button" data-export-section="campaigns">All campaigns (summary)</button><div class="export-group">A single campaign</div>${campaignItems}</div></div>${isAdmin()?'<button class="btn danger" type="button" id="reset-stats">Reset</button>':''}</div>`;
+}
+async function downloadStatisticsPdf(section,button){
+  const original=button?.textContent;
+  if(button){button.disabled=true;button.textContent="Creating PDF…"}
+  try{
+    const q=new URLSearchParams({section,from:state.range.from,to:state.range.to});
+    const response=await fetch(`/admin/stats/export.pdf?${q}`,{headers:{Authorization:"Bearer "+state.token}});
+    if(response.status===401){logout();throw new Error("Session expired")}
+    if(!response.ok)throw new Error("PDF export failed");
+    const blob=await response.blob();
+    const url=URL.createObjectURL(blob),a=document.createElement("a");
+    const disposition=response.headers.get("Content-Disposition")||"";
+    a.href=url;a.download=disposition.match(/filename="?([^";]+)"?/i)?.[1]||`omega-prayer-${section}.pdf`;
+    document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
+  }catch(e){toast("Could not create the PDF")}
+  finally{if(button){button.disabled=false;button.textContent=original}}
+}
+function resetStatisticsDialog(){
+  const d=dialog(`<h2>Reset the dashboard?</h2><div class="reset-copy"><p>This deletes all collected analytics: purchases, donations, registrations, app activity, campaign views and clicks, and installation counts.</p><p>It does not touch prayers, Bible citations, campaigns, legal documents, administrators or settings. Apps keep working and reappear in the statistics the next time they open. A backup copy is saved on the server before deletion.</p></div><div class="fg"><button class="btn" type="button" id="reset-export-first">Export all statistics to PDF first</button></div><div class="fg"><label for="reset-confirm-text">Type RESET to confirm</label><input id="reset-confirm-text" autocomplete="off"></div><div class="fg"><label for="reset-password">Your password</label><div class="pw-wrap"><input id="reset-password" type="password" autocomplete="current-password"><button type="button" class="pw-toggle" data-pw-toggle aria-label="Show password" aria-pressed="false" title="Show password"><svg class="eye-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg><svg class="eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.88 9.88A3 3 0 1 0 14.12 14.12"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c6.5 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.52 13.52 0 0 0 2 12s3.5 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" y1="2" x2="22" y2="22"/></svg></button></div></div><div class="err" id="reset-error"></div><div class="acts"><button class="btn" value="cancel">Cancel</button><button class="btn danger" type="button" id="confirm-reset" disabled>Reset statistics</button></div>`);
+  const textInput=$("#reset-confirm-text"),passwordInput=$("#reset-password"),confirmButton=$("#confirm-reset");
+  const update=()=>{confirmButton.disabled=textInput.value!=="RESET"||!passwordInput.value};
+  textInput.oninput=update;passwordInput.oninput=update;
+  $("#reset-export-first").onclick=(e)=>downloadStatisticsPdf("all",e.currentTarget);
+  confirmButton.onclick=async()=>{
+    confirmButton.disabled=true;confirmButton.textContent="Resetting…";
+    try{
+      await api("/admin/stats/reset",{method:"POST",body:JSON.stringify({confirm:textInput.value,password:passwordInput.value})});
+      d.close();await dashboard();toast("Statistics reset. Counting restarts from zero.");
+    }catch(e){$("#reset-error").textContent=e.message;confirmButton.textContent="Reset statistics";update()}
+  };
+}
+function campaignDonutSvg(viewers,clickers,label){
+  const v=Math.max(0,Number(viewers||0)),c=Math.max(0,Number(clickers||0));
+  const total=v+c;
+  const r=36,sw=16,C=2*Math.PI*r;
+  if(total<=0){
+    return `<svg viewBox="0 0 100 100" role="img" aria-label="${esc(label)}"><title>${esc(label)}</title><circle cx="50" cy="50" r="${r}" fill="none" stroke="var(--pie-view-rest)" stroke-width="${sw}"/></svg>`;
+  }
+  const vLen=(v/total)*C,cLen=(c/total)*C;
+  return `<svg viewBox="0 0 100 100" role="img" aria-label="${esc(label)}"><title>${esc(label)}</title><circle cx="50" cy="50" r="${r}" fill="none" stroke="var(--pie-view)" stroke-width="${sw}" stroke-dasharray="${vLen.toFixed(2)} ${C.toFixed(2)}" stroke-dashoffset="0"/><circle cx="50" cy="50" r="${r}" fill="none" stroke="var(--pie-click)" stroke-width="${sw}" stroke-dasharray="${cLen.toFixed(2)} ${C.toFixed(2)}" stroke-dashoffset="${(-vLen).toFixed(2)}"/></svg>`;
+}
+async function dashboard(){
+  const q=new URLSearchParams(state.range),d=await api("/admin/stats?"+q);state.range=d.range;
+  const daily=d.daily||[],max=Math.max(1,...daily.map(x=>Number(x.revenueXof||0)+Number(x.donationsXof||0))),W=900,H=190,bw=W/Math.max(daily.length,1);
+  const bars=daily.map((x,i)=>{const a=Number(x.revenueXof||0),b=Number(x.donationsXof||0),h1=a/max*(H-28),h2=b/max*(H-28),x0=i*bw+1,w=Math.max((bw-3)/2,.6);return `<rect x="${x0}" y="${H-h1-18}" width="${w}" height="${h1}" rx="1" fill="var(--ac)"><title>${fmt(x.date)} · Purchases ${money(a)}</title></rect><rect x="${x0+w+1}" y="${H-h2-18}" width="${w}" height="${h2}" rx="1" fill="var(--gold)"><title>${fmt(x.date)} · Donations ${money(b)}</title></rect>`}).join("");
+  const best=(d.bestSelling||[]).map(x=>`<div class="rank-row"><span>${esc(x.title)}</span><div class="rank-track"><div style="width:${Math.max(0,Math.min(100,x.percent))}%"></div></div><span>${x.purchases} purchase${x.purchases===1?"":"s"} · ${x.percent}%</span></div>`).join("");
+  const ageGroups=d.ageGroups||{total:0,items:[]};
+  const ages=(ageGroups.items||[]).map(x=>`<div class="rank-row age-row${x.ageRange==="not_provided"?" not-provided":""}"><span>${esc(x.label)}</span><div class="rank-track"><div style="width:${Math.max(0,Math.min(100,x.percent))}%;${x.ageRange==="not_provided"?"background:var(--dr)":""}"></div></div><span>${Number(x.count||0).toLocaleString()} · ${Number(x.percent||0)}%</span></div>`).join("");
+  const campaigns=d.campaigns||{activeInstallations:0,items:[]};
+  const campaignRows=(campaigns.items||[]).length?`<div class="campaign-grid">${(campaigns.items||[]).map(x=>{
+    const viewers=Number(x.uniqueViewers||0),clickers=Number(x.uniqueClickers||0);
+    const reachPct=Number(x.reachPercent||0),clickPct=Number(x.clickRatePercent||0);
+    const total=viewers+clickers;
+    return `<article class="campaign-card"><h3>${esc(x.name)}</h3><div class="campaign-donut-row"><div class="donut-wrap">${campaignDonutSvg(viewers,clickers,`${x.name}: ${viewers} views, ${clickers} clicks`)}<div class="donut-center"><b>${total.toLocaleString()}</b><span>Total</span></div></div><div class="donut-stats"><div class="donut-stat"><span class="donut-stat-label"><i class="pie-dot" style="background:var(--pie-view)"></i>Views</span><span class="donut-stat-val"><b>${viewers.toLocaleString()}</b><small>${reachPct}% reach</small></span></div><div class="donut-stat"><span class="donut-stat-label"><i class="pie-dot" style="background:var(--pie-click)"></i>Clicks</span><span class="donut-stat-val"><b>${clickers.toLocaleString()}</b><small>${clickPct}% click rate</small></span></div></div></div></article>`;
+  }).join("")}</div>`:"";
+  const resetDay=d.statsStartedAt?d.statsStartedAt.slice(0,10):"";
+  const subtitle=resetDay?`Counting since ${fmt(d.statsStartedAt)}`:"";
+  const minDate=resetDay?` min="${esc(resetDay)}"`:"";
+  $("#app").innerHTML=head("Dashboard",subtitle,dashboardActions(d))+`<div class="panel filters"><div><label for="df">From</label><input id="df" type="date" value="${esc(d.range.from)}"${minDate}></div><div><label for="dt">To</label><input id="dt" type="date" value="${esc(d.range.to)}"${minDate}></div><div><button class="btn" data-days="7">7 days</button> <button class="btn" data-days="30">30 days</button> <button class="btn" data-days="90">90 days</button></div></div><div class="tiles"><div class="tile"><span>New users</span><b>${Number(d.newUsers||0).toLocaleString()}</b></div><div class="tile"><span>Purchases</span><b>${Number(d.purchases?.count||0).toLocaleString()}</b></div><div class="tile"><span>Revenue</span><b>${money(d.purchases?.revenueXof)}</b></div><div class="tile"><span>Donations</span><b>${money(d.donations?.totalXof)}</b></div></div><div class="panel"><h2>Revenue and donations per day</h2><p class="hint"><span style="color:var(--ac)">■</span> Purchases &nbsp; <span style="color:var(--gold)">■</span> Donations</p>${daily.length?`<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Daily paid purchases and donations">${bars}<text x="0" y="${H-2}">${fmt(daily[0].date)}</text><text x="${W}" y="${H-2}" text-anchor="end">${fmt(daily[daily.length-1].date)}</text></svg>`:empty("No verified payments in this period.")}</div><div class="panel"><h2>Best-selling products</h2>${best||empty("No purchases in this period. Try a wider date range.")}</div><div class="panel"><h2>Age groups</h2>${ageGroups.total?ages:empty("No registrations in this period.")}</div><div class="panel"><h2>Campaign views and clicks</h2>${campaignRows||empty("No campaign views in this period.")}</div>`;
+  const update=async()=>{let from=$("#df").value,to=$("#dt").value;if(from>to)[from,to]=[to,from];if(resetDay){if(from<resetDay)from=resetDay;if(to<resetDay)to=resetDay}state.range={from,to};await dashboard()};
+  ["#df","#dt"].forEach(s=>$(s).onchange=update);
+  document.querySelectorAll("[data-days]").forEach(b=>b.onclick=()=>{const to=new Date(),from=new Date(Date.now()-(Number(b.dataset.days)-1)*864e5);let start=from.toISOString().slice(0,10),end=to.toISOString().slice(0,10);if(resetDay&&start<resetDay)start=resetDay;state.range={from:start,to:end<start?start:end};dashboard()});
+  const toggle=$("#export-menu-toggle"),menu=$("#export-menu");
+  toggle.onclick=()=>{menu.hidden=!menu.hidden;toggle.setAttribute("aria-expanded",String(!menu.hidden))};
+  document.querySelectorAll("[data-export-section]").forEach(button=>button.onclick=()=>{menu.hidden=true;toggle.setAttribute("aria-expanded","false");downloadStatisticsPdf(button.dataset.exportSection,toggle)});
+  if(dashboardMenuListener)document.removeEventListener("click",dashboardMenuListener);
+  dashboardMenuListener=event=>{if(!event.target.closest(".export-wrap")){menu.hidden=true;toggle.setAttribute("aria-expanded","false");document.removeEventListener("click",dashboardMenuListener);dashboardMenuListener=null}};
+  document.addEventListener("click",dashboardMenuListener);
+  const resetButton=$("#reset-stats");if(resetButton)resetButton.onclick=resetStatisticsDialog;
+}
+const chipCell=s=>chip(s);
+const entity={prayers:{title:"Prayer catalog",desc:"",path:"prayers",cols:[["title","Title"],["priceXof","Product Price (XOF)"],["file","File"]],row:x=>[esc(x.title),x.isFree?"Free":money(x.priceXof),x.file?esc(x.file.name):"–"]},citations:{title:"Daily Bible citations",desc:"",path:"citations",cols:[["year","Year"],["file","JSON file"]],row:x=>[esc(x.year),x.file?esc(x.file.name):"–"]},campaigns:{title:"Campaigns",desc:"",path:"campaigns",cols:[["name","Campaign"],["link","Target link"],["start","From"],["end","Until"]],row:x=>[esc(x.name),esc(x.link),esc(x.start),esc(x.end)]},legal:{title:"Legal documents",desc:"",path:"legal",cols:[["docType","Document"],["lang","Language"],["file","File"]],row:x=>[x.docType==="terms"?"Terms of use":"Privacy policy",x.lang==="fr"?"French":"English",x.file?`<a href="${esc(x.file.url)}" target="_blank" rel="noopener">${esc(x.file.name||"Download")}</a>`:"–"]}};
+async function listContent(k){const c=entity[k],items=await api(`/admin/${c.path}`);$("#app").innerHTML=head(c.title,c.desc,`<button class="btn pri" id="add">Add ${k==="prayers"?"prayer":k==="citations"?"citation file":k==="campaigns"?"campaign":"document version"}</button>`)+`<div class="panel tw"><table><thead><tr>${c.cols.map(x=>`<th>${x[1]}</th>`).join("")}<th>Status</th><th>Version</th><th>Updated</th></tr></thead><tbody>${items.map((x,i)=>`<tr class="click" data-index="${i}">${c.row(x).map((v,ci)=>`<td data-label="${esc(c.cols[ci][1])}">${v||"–"}</td>`).join("")}<td data-label="Status">${chipCell(x.status)}${x.hasUnpublishedChanges?' <span class="hint">Unpublished edits</span>':''}</td><td data-label="Version">${x.version?"v"+x.version:"–"}</td><td data-label="Updated">${fmt(x.updatedAt)}</td></tr>`).join("")||`<tr><td colspan="${c.cols.length+3}" class="empty">Nothing here yet. Add your first item.</td></tr>`}</tbody></table></div>`;$("#add").onclick=()=>editContent(k,null,items);document.querySelectorAll("[data-index]").forEach(tr=>tr.onclick=e=>{if(e.target.closest("a"))return;editContent(k,items[Number(tr.dataset.index)],items)})}
+function fileField(name,label,accept,current,preview=false){return `<div class="fg"><label>${label}</label><div class="file-ctrl"><input class="file-input-hidden" id="${name}" name="${name}" type="file" accept="${accept}"><label for="${name}" class="btn file-btn">${current?"Replace file":"Upload"}</label><span class="file-name" id="fn_${name}">${current?(current.url?`<a href="${esc(current.url)}" target="_blank" rel="noopener">${esc(current.name||"Download")}</a>`:esc(current.name||"File selected")):"No file"}</span></div>${preview?`<img class="pv" id="pv_${name}" ${current?`src="${esc(current.url)}"`:"hidden"} alt="Image preview">`:""}<div class="err" id="e_${name}"></div></div>`}
+const units=["days","weeks","months"];
+function prayerConditions(c,items,excludeId){c=c||{};const p=c.previousPurchase||{},w=c.afterRegistration||{},waitOptions=[[0,"days","Immediately"],[2,"days","2 days"],[1,"weeks","1 week"],[2,"weeks","2 weeks"],[1,"months","1 month"]];const predefined=waitOptions.find(x=>x[0]===Number(w.value||0)&&x[1]===(w.unit||"days"));const wait=Number(w.value||0)===0?"immediate":predefined?`${w.value}:${w.unit||"days"}`:"custom";return `<fieldset class="cond"><legend>Availability conditions</legend><p class="hint">A user must satisfy every enabled condition.</p><label class="check"><input id="prev-on" type="checkbox" ${p.enabled?"checked":""}> Require a previous prayer purchase</label><div class="row3"><select id="prev-prayer" aria-label="Required prayer"><option value="">Choose published prayer</option>${items.filter(x=>x.status==="published"&&x.id!==excludeId).map(x=>`<option value="${esc(x.id)}" ${p.prayerId===x.id?"selected":""}>${esc(x.title)}</option>`).join("")}</select><input id="prev-delay" type="number" min="0" value="${Number(p.delayValue??3)}" aria-label="Delay"><select id="prev-unit" aria-label="Delay unit">${units.map(x=>`<option ${x===(p.delayUnit||"months")?"selected":""}>${x}</option>`).join("")}</select></div><p class="hint">Wait this long after the purchase before showing this prayer.</p><div class="row"><div class="fg"><label for="audience">Audience</label><select id="audience"><option value="all" ${c.audience!=="new"?"selected":""}>All users</option><option value="new" ${c.audience==="new"?"selected":""}>New users only</option></select></div><div class="fg"><label for="reg-wait">Available after registration</label><select id="reg-wait"><option value="immediate" ${wait==="immediate"?"selected":""}>Immediately</option>${waitOptions.slice(1).map(([n,u,l])=>`<option value="${n}:${u}" ${wait===`${n}:${u}`?"selected":""}>${l}</option>`).join("")}<option value="custom" ${wait==="custom"?"selected":""}>Custom duration</option></select></div></div><div class="row" id="custom-wait" ${wait!=="custom"?'hidden':''}><div class="fg"><label for="reg-value">Duration</label><input id="reg-value" type="number" min="1" value="${Number(w.value||1)}"></div><div class="fg"><label for="reg-unit">Unit</label><select id="reg-unit">${units.map(x=>`<option ${x===(w.unit||"weeks")?"selected":""}>${x}</option>`).join("")}</select></div></div><div class="err" id="e_conditions"></div></fieldset>`}
+function conditionValue(){const sel=$("#reg-wait").value;let val=Number(sel.split(":")[0])||0,unit=sel.split(":")[1]||"days";if(sel==="custom"){val=Number($("#reg-value").value||1);unit=$("#reg-unit").value}return{previousPurchase:{enabled:$("#prev-on").checked,prayerId:$("#prev-prayer").value||null,delayValue:Number($("#prev-delay").value||0),delayUnit:$("#prev-unit").value},audience:$("#audience").value,afterRegistration:{value:val,unit}}}
+function escDate(s){return String(s||"").slice(0,10)}
+function editContent(k,item,items){if(k==="legal")return editLegal(item);const isNew=!item,id=item?.id||"",f=item||{},published=f.status==="published";let body="";
+if(k==="prayers")body=`${isNew?'<p class="hint">Save draft keeps this prayer private. Publish makes it available to the app on its next sync.</p>':""}<div class="fg"><label for="title">Title *</label><input id="title" value="${esc(f.title)}" required></div><div class="fg"><label for="priceXof">Product Price (XOF)</label><input id="priceXof" type="number" min="0" step="any" value="${f.priceXof??""}"><div class="hint">Empty or 0 means free. Existing purchase records keep their original price.</div><div class="hint" id="price-label"></div></div>${fileField("file","Prayer JSON file", ".json,application/json",f.file)}${prayerConditions(f.conditions,items,f.id)}`;
+if(k==="citations")body=`<div class="fg"><label for="year">Year *</label><input id="year" type="number" min="2000" max="2200" value="${esc(f.year)}"></div>${fileField("file","Citations JSON file",".json,application/json",f.file)}`;
+if(k==="campaigns")body=`<div class="fg"><label for="name">Campaign name *</label><input id="name" value="${esc(f.name)}"></div><div class="row"><div class="fg"><label for="titleFr">French title *</label><input id="titleFr" value="${esc(f.titleFr)}"></div><div class="fg"><label for="titleEn">English title *</label><input id="titleEn" value="${esc(f.titleEn)}"></div></div><div class="row"><div class="fg"><label for="bodyFr">French description</label><textarea id="bodyFr">${esc(f.bodyFr)}</textarea></div><div class="fg"><label for="bodyEn">English description</label><textarea id="bodyEn">${esc(f.bodyEn)}</textarea></div></div><div class="row"><div>${fileField("imageFr","Image FR","image/*",f.imageFr,true)}</div><div>${fileField("imageEn","Image EN","image/*",f.imageEn,true)}</div></div><div class="hint">The app chooses the user’s language image and uses the other image as a fallback.</div><div class="fg"><label for="link">Target Link *</label><input id="link" type="text" placeholder="https://… or myapp://…" value="${esc(f.link)}"></div><div class="row"><div class="fg"><label for="start">Display from *</label><input id="start" type="date" value="${escDate(f.start)}"></div><div class="fg"><label for="end">Display until *</label><input id="end" type="date" value="${escDate(f.end)}"></div></div>`;
+const statusLine=item?`<p class="hint">Status: ${chip(item.status)} ${item.version?`· version ${item.version}`:"· never published"}${item.hasUnpublishedChanges?" · unpublished edits":""}</p>`:"";const canUnpublish=published&&k!=="legal";const delAllowed=item&&(k!=="legal"||item.status==="draft");const buttons=`${delAllowed?'<button type="button" id="delete-item" class="btn danger" style="margin-right:auto">Delete</button>':''}<button class="btn" value="cancel">Cancel</button><button type="button" class="btn" data-action="draft">Save draft</button>${canUnpublish?'<button type="button" class="btn" data-action="unpublish">Unpublish</button>':''}<button type="button" class="btn pri" data-action="publish">${published?"Publish update":"Publish"}</button>`;const d=dialog(`<h2>${isNew?"Add":"Edit"} ${entity[k].title.replace(/s$/,'').toLowerCase()}</h2>${statusLine}${body}<div class="err" id="form-error"></div><div class="acts">${buttons}</div>`);
+if(k==="prayers"){const p=$("#priceXof"),lab=$("#price-label");const upd=()=>lab.textContent=p.value===""||Number(p.value)===0?"Free":"Paid · "+money(p.value);p.oninput=upd;upd();$("#prev-on").onchange=()=>{$("#prev-prayer").disabled=!$("#prev-on").checked;$("#prev-delay").disabled=!$("#prev-on").checked;$("#prev-unit").disabled=!$("#prev-on").checked};$("#prev-on").onchange();$("#reg-wait").onchange=()=>$("#custom-wait").hidden=$("#reg-wait").value!=="custom"}
+d.querySelectorAll('input[type="file"]').forEach(el=>el.onchange=()=>{const file=el.files[0],img=document.querySelector(`#pv_${el.id}`),fn=document.querySelector(`#fn_${el.id}`),lb=d.querySelector(`label[for="${el.id}"].file-btn`);if(file){if(fn)fn.textContent=file.name;if(lb)lb.textContent="Replace file";if(img){img.src=URL.createObjectURL(file);img.hidden=false}}});
+const ctx={item};d.querySelectorAll("[data-action]").forEach(b=>b.onclick=()=>saveContent(k,ctx,b.dataset.action,d,b));const del=$("#delete-item");if(del)del.onclick=async()=>{if(confirm("Delete this draft?"))try{await api(`/admin/${entity[k].path}/${id}`,{method:"DELETE"});d.close();toast("Deleted.");route()}catch(e){$("#form-error").textContent=e.message}}}
+function dialog(inner){const d=$("#dlg");const tmp=document.createElement("div");tmp.innerHTML=inner;const h=tmp.querySelector("h2"),acts=tmp.querySelector(".acts"),dlgErr=tmp.querySelector("#form-error,#reset-error,#interface-error");const title=h?h.textContent:"";if(h)h.remove();const errHtml=dlgErr?dlgErr.outerHTML:"";if(dlgErr)dlgErr.remove();const footHtml=(errHtml||acts)?`${errHtml}${acts?acts.outerHTML:""}`:"";if(acts)acts.remove();d.innerHTML=`<form method="dialog" novalidate><div class="dlg-head"><h2>${esc(title)}</h2><button type="button" class="dlg-close" aria-label="Close">×</button></div><div class="dlg-body">${tmp.innerHTML}</div>${footHtml?`<div class="dlg-foot">${footHtml}</div>`:""}</form>`;const cb=d.querySelector(".dlg-close");if(cb)cb.onclick=()=>d.close();if(!d.open)d.showModal();return d}
+function set(fd,k,v){if(v!==undefined&&v!==null)fd.set(k,String(v))}
+async function saveContent(k,ctx,action,d,btn){
+  const item=ctx.item,id=item?.id,errEl=d.querySelector("#form-error"),q=s=>d.querySelector(s),val=s=>q("#"+s)?.value?.trim()??"";
+  const showErr=m=>{if(errEl){errEl.textContent=m;errEl.scrollIntoView({block:"nearest"})}};
+  showErr("");
+  const btns=[...d.querySelectorAll(".dlg-foot button")];
+  const origText=btn?.textContent;
+  const setBusy=busy=>{btns.forEach(b=>b.disabled=busy);if(btn)btn.textContent=busy?(action==="publish"?"Publishing…":action==="unpublish"?"Unpublishing…":"Saving…"):origText};
+  if(action==="unpublish"){
+    setBusy(true);
+    try{await api(`/admin/${entity[k].path}/${id}/unpublish`,{method:"POST"});d.close();toast("Unpublished.");route()}
+    catch(e){showErr(e.message)}finally{setBusy(false)}
+    return;
+  }
+  const fd=new FormData();
+  if(k==="prayers"){set(fd,"title",val("title"));set(fd,"priceXof",val("priceXof"));set(fd,"conditions",JSON.stringify(conditionValue()))}
+  if(k==="citations")set(fd,"year",val("year"));
+  if(k==="campaigns"){
+    for(const [form,key] of [["name","name"],["titleFr","titleFr"],["titleEn","titleEn"],["bodyFr","bodyFr"],["bodyEn","bodyEn"],["link","link"],["start","start"],["end","end"]])set(fd,key,val(form));
+    if(!val("name")){showErr("Campaign name is required.");return}
+    if(val("link")&&!/^[a-z][a-z0-9+.-]*:\/\/\S+$/i.test(val("link"))){showErr("Enter a URL or app deep link.");return}
+    if(val("end")&&val("start")&&val("end")<val("start")){showErr("End date must be on or after the start date.");return}
+    if(action==="publish"){
+      if(!val("titleFr")||!val("titleEn")){showErr("French and English titles are required.");return}
+      if(!/^[a-z][a-z0-9+.-]*:\/\/\S+$/i.test(val("link"))){showErr("A valid target link is required (https://… or myapp://…).");return}
+      if(!val("start")||!val("end")){showErr("Display dates are required.");return}
+      const hasImg=!!(item?.imageFr||item?.imageEn||q("#imageFr")?.files?.[0]||q("#imageEn")?.files?.[0]);
+      if(!hasImg){showErr("Upload at least one image (FR or EN).");return}
+    }
+  }
+  for(const name of ["file","imageFr","imageEn"]){const el=q("#"+name);if(el?.files?.[0])fd.set(name,el.files[0])}
+  setBusy(true);
+  try{
+    let result=ctx.item?await api(`/admin/${entity[k].path}/${ctx.item.id}`,{method:"PUT",body:fd}):await api(`/admin/${entity[k].path}`,{method:"POST",body:fd});
+    ctx.item=result;
+    if(action==="publish")await api(`/admin/${entity[k].path}/${result.id}/publish`,{method:"POST"});
+    d.close();toast(action==="publish"?"Published.":"Draft saved.");route()
+  }catch(e){showErr(e.message)}finally{setBusy(false)}
+}
+function editLegal(item){const f=item||{},isNew=!item||!item.id,immutable=item&&item.id&&item.status!=="draft",body=`${immutable?`<p class="hint">This version is ${esc(item.status)} and cannot be edited. Download it below or create a new version.</p>${item.file?`<p><a href="${esc(item.file.url)}" target="_blank" rel="noopener">Download ${esc(item.file.name)}</a></p>`:""}`:`<div class="row"><div class="fg"><label for="docType">Document</label><select id="docType"><option value="terms" ${f.docType==="terms"?"selected":""}>Terms of use</option><option value="privacy" ${f.docType==="privacy"?"selected":""}>Privacy policy</option></select></div><div class="fg"><label for="lang">Language</label><select id="lang"><option value="fr" ${f.lang==="fr"?"selected":""}>French</option><option value="en" ${f.lang==="en"?"selected":""}>English</option></select></div></div>${fileField("file","Document file (PDF, document, or JSON)",".pdf,.doc,.docx,.json,application/pdf,application/json",f.file)}`}<div class="err" id="form-error"></div><div class="acts">${item&&item.id&&item.status==="draft"?'<button type="button" id="delete-item" class="btn danger" style="margin-right:auto">Delete</button>':''}<button class="btn" value="cancel">Cancel</button>${immutable?'<button type="button" id="new-version" class="btn pri">Create new version</button>':`<button type="button" class="btn" data-action="draft">Save draft</button><button type="button" class="btn pri" data-action="publish">Publish</button>`}</div>`;const d=dialog(`<h2>${immutable?"Legal document version":isNew?"Add legal document":"Edit legal document draft"}</h2>${item?`<p class="hint">${item.docType} · ${item.lang} · ${chip(item.status)} ${item.version?`· v${item.version}`:""}</p>`:""}${body}`);d.querySelectorAll('input[type="file"]').forEach(el=>el.onchange=()=>{const file=el.files[0],fn=document.querySelector(`#fn_${el.id}`),lb=d.querySelector(`label[for="${el.id}"].file-btn`);if(file){if(fn)fn.textContent=file.name;if(lb)lb.textContent="Replace file"}});if(immutable)$("#new-version").onclick=()=>{d.close();editLegal({docType:f.docType,lang:f.lang,status:"draft",version:0})};const del=$("#delete-item");if(del)del.onclick=async()=>{if(confirm("Delete this draft?"))try{await api(`/admin/legal/${f.id}`,{method:"DELETE"});d.close();route()}catch(e){$("#form-error").textContent=e.message}};d.querySelectorAll("[data-action]").forEach(b=>b.onclick=async()=>{const fd=new FormData();set(fd,"docType",$("#docType").value);set(fd,"lang",$("#lang").value);if($("#file").files[0])fd.set("file",$("#file").files[0]);try{const result=!isNew?await api(`/admin/legal/${item.id}`,{method:"PUT",body:fd}):await api("/admin/legal",{method:"POST",body:fd});if(b.dataset.action==="publish")await api(`/admin/legal/${result.id}/publish`,{method:"POST"});d.close();toast(b.dataset.action==="publish"?"Published and archived older version.":"Draft saved.");route()}catch(e){$("#form-error").textContent=e.message}})}
+async function listAdmins(){const items=await api("/admin/administrators");$("#app").innerHTML=head("Administrators","",'<button class="btn pri" id="add-admin">Add administrator</button>')+`<div class="panel tw"><table><thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Permissions</th><th>Created</th></tr></thead><tbody>${items.map((x,i)=>`<tr class="click" data-admin="${i}"><td data-label="Name">${esc(x.name)}</td><td data-label="Email">${esc(x.email)}</td><td data-label="Role">${esc(x.role)}</td><td data-label="Permissions">${x.role==="administrator"?"All sections":x.permissions.map(p=>LABEL[p]||p).join(", ")||"None"}</td><td data-label="Created">${fmt(x.createdAt)}</td></tr>`).join("")||'<tr><td colspan="5" class="empty">No administrators.</td></tr>'}</tbody></table></div>`;$("#add-admin").onclick=()=>editAdmin(null);document.querySelectorAll("[data-admin]").forEach(x=>x.onclick=()=>editAdmin(items[Number(x.dataset.admin)]))}
+function editAdmin(item){const f=item||{},creating=!item;const perms=SECTIONS.map(s=>`<label class="check"><input type="checkbox" name="perm" value="${s}" ${(f.permissions||[]).includes(s)?"checked":""}>${LABEL[s]}</label>`).join("");const d=dialog(`<h2>${creating?"Add administrator":"Edit administrator"}</h2><div class="fg"><label for="name">Full name</label><input id="name" value="${esc(f.name)}" required></div><div class="fg"><label for="email">Email</label><input id="email" type="email" value="${esc(f.email)}" required></div><div class="fg"><label for="role">Role</label><select id="role"><option value="administrator" ${f.role==="administrator"?"selected":""}>Administrator</option><option value="editor" ${!creating&&f.role==="editor"?"selected":""}>Editor</option></select></div><div class="fg" id="permissions-wrap"><label>Editor section permissions</label><div class="permission-grid">${perms}</div></div><div class="fg"><label for="password">${creating?"Password (at least 10 characters)":"New password (leave blank to keep current)"}</label><div class="pw-wrap"><input id="password" type="password" ${creating?"required":""} autocomplete="new-password"><button type="button" class="pw-toggle" data-pw-toggle aria-label="Show password" aria-pressed="false" title="Show password"><svg class="eye-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg><svg class="eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.88 9.88A3 3 0 1 0 14.12 14.12"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c6.5 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.52 13.52 0 0 0 2 12s3.5 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" y1="2" x2="22" y2="22"/></svg></button></div></div><div class="err" id="form-error"></div><div class="acts">${item&&item.id!==state.admin.id?'<button type="button" id="delete-admin" class="btn danger" style="margin-right:auto">Delete</button>':''}<button class="btn" value="cancel">Cancel</button><button type="button" class="btn pri" id="save-admin">Save</button></div>`);const role=$("#role"),pw=$("#permissions-wrap");role.onchange=()=>pw.hidden=role.value!=="editor";role.onchange();$("#save-admin").onclick=async()=>{const body={name:$("#name").value.trim(),email:$("#email").value.trim(),role:role.value,permissions:[...document.querySelectorAll('[name="perm"]:checked')].map(x=>x.value)};if($("#password").value)body.password=$("#password").value;if(creating&&!body.password){$("#form-error").textContent="Password is required.";return}try{await api(creating?"/admin/administrators":"/admin/administrators/"+item.id,{method:creating?"POST":"PUT",body:JSON.stringify(body)});d.close();toast("Administrator saved.");route()}catch(e){$("#form-error").textContent=e.message}};const del=$("#delete-admin");if(del)del.onclick=async()=>{if(confirm("Delete this administrator?"))try{await api("/admin/administrators/"+item.id,{method:"DELETE"});d.close();route()}catch(e){$("#form-error").textContent=e.message}}}
+async function settings(){const [values,interfaces]=await Promise.all([api("/admin/settings"),api("/admin/settings/interfaces")]);const val=(k,d="")=>values[k]??d;applyTheme(val("theme","device"));localStorage.setItem("omega-admin-theme",val("theme","device"));$("#app").innerHTML=head("Settings","")+`<div class="panel"><h2>General</h2><div class="row" style="margin-top:12px"><div class="fg"><label for="org">Organisation name</label><input id="org" value="${esc(val("organisation","Omega Prayer"))}"></div><div class="fg"><label for="contactEmail">Contact email</label><input id="contactEmail" type="email" value="${esc(val("contactEmail"))}"></div><div class="fg"><label for="defaultLanguage">Default language</label><select id="defaultLanguage"><option value="fr" ${val("defaultLanguage","fr")==="fr"?"selected":""}>French</option><option value="en" ${val("defaultLanguage")==="en"?"selected":""}>English</option></select></div><div class="fg"><label for="timezone">Time zone for reports</label><select id="timezone"><option ${val("timezone","Africa/Porto-Novo")==="Africa/Porto-Novo"?"selected":""}>Africa/Porto-Novo</option><option ${val("timezone")==="UTC"?"selected":""}>UTC</option><option ${val("timezone")==="Europe/Paris"?"selected":""}>Europe/Paris</option></select></div><div class="fg"><label for="theme">Theme</label><select id="theme"><option value="device" ${val("theme","device")==="device"?"selected":""}>Match my device</option><option value="light" ${val("theme")==="light"?"selected":""}>Light</option><option value="dark" ${val("theme")==="dark"?"selected":""}>Dark</option></select></div></div><button class="btn pri" id="save-settings">Save changes</button><div class="err" id="settings-error"></div></div><div class="panel"><div class="head"><div><h2>Connected interfaces</h2></div><button class="btn" id="add-interface">Add interface</button></div><div class="tw"><table><thead><tr><th>Name</th><th>App ID</th><th>Installations</th><th>Last sync</th></tr></thead><tbody>${interfaces.map(x=>`<tr><td data-label="Name">${esc(x.name)}</td><td data-label="App ID">${esc(x.id)}</td><td data-label="Installations">${x.installations}</td><td data-label="Last sync">${fmt(x.lastSyncAt)}</td></tr>`).join("")||'<tr><td colspan="4" class="empty">No interfaces yet.</td></tr>'}</tbody></table></div></div>`;$("#save-settings").onclick=async()=>{const body={organisation:$("#org").value.trim(),contactEmail:$("#contactEmail").value.trim(),defaultLanguage:$("#defaultLanguage").value,timezone:$("#timezone").value,theme:$("#theme").value};try{await api("/admin/settings",{method:"PUT",body:JSON.stringify(body)});applyTheme(body.theme);localStorage.setItem("omega-admin-theme",body.theme);toast("Settings saved.")}catch(e){$("#settings-error").textContent=e.message}};$("#theme").onchange=()=>applyTheme($("#theme").value);$("#add-interface").onclick=()=>newInterface()}
+function newInterface(){const d=dialog(`<h2>Connect an interface</h2><div class="fg"><label for="interface-name">Interface name</label><input id="interface-name" placeholder="Prayer app" required></div><div id="key-result"></div><div class="err" id="interface-error"></div><div class="acts"><button class="btn" value="cancel">Close</button><button type="button" id="create-interface" class="btn pri">Create</button></div>`);$("#create-interface").onclick=async()=>{try{const x=await api("/admin/settings/interfaces",{method:"POST",body:JSON.stringify({name:$("#interface-name").value.trim()})});$("#key-result").innerHTML=`<div class="panel key-result"><b>Copy this app key now</b><code>${esc(x.apiKey)}</code><button type="button" class="btn" id="copy-key">Copy key</button></div>`;$("#copy-key").onclick=()=>navigator.clipboard?.writeText(x.apiKey).then(()=>toast("Key copied."));$("#create-interface").disabled=true;$("#create-interface").textContent="Created";d.addEventListener("close",()=>route("settings"),{once:true})}catch(e){$("#interface-error").textContent=e.message}}}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-pw-toggle]");if(!b)return;const input=b.closest(".pw-wrap")?.querySelector("input");if(!input)return;const show=input.type==="password";input.type=show?"text":"password";b.setAttribute("aria-pressed",String(show));const label=show?"Hide password":"Show password";b.setAttribute("aria-label",label);b.title=label;input.focus({preventScroll:true})});
+function fmtBytes(n){if(!n&&n!==0)return "–";if(n<1024)return n+" B";if(n<1048576)return (n/1024).toFixed(1)+" KB";return (n/1048576).toFixed(2)+" MB"}
+function fmtDateTime(v){return v?new Date(v).toLocaleString(undefined,{day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"}):"–"}
+function syncChip(s){const cls=s==="updated"||s==="ok"?"published":s==="unchanged"?"draft":s==="failed"?"failed":"pending";const txt=({updated:"Updated",unchanged:"Unchanged",failed:"Failed",ok:"OK"})[s]||s||"–";return `<span class="chip ${cls}">${esc(txt)}</span>`}
+async function churchesView(){
+  const d=await api("/admin/churches");
+  const catLabels={cathedrals:"Cathedrals",basilicas:"Basilicas",national_shrines:"National shrines",world_heritage_churches:"World heritage churches",other_churches:"Other churches"};
+  const cats=Object.entries(d.categories||{});
+  const total=Math.max(1,Number(d.churchCount||0));
+  const catRows=cats.map(([k,v])=>{const count=Number(v||0),pct=Math.round(count/total*100);return `<div class="rank-row"><span>${esc(catLabels[k]||k.replace(/_/g," "))}</span><div class="rank-track"><div style="width:${Math.max(0,Math.min(100,pct))}%"></div></div><span>${count.toLocaleString()} · ${pct}%</span></div>`}).join("");
+  const runs=(d.runs||[]).map(r=>`<tr><td data-label="Time">${fmtDateTime(r.createdAt)}</td><td data-label="Status">${syncChip(r.status)}</td><td data-label="Churches">${Number(r.churchCount||0).toLocaleString()}</td><td data-label="Version">${r.version?"v"+r.version:"–"}</td><td data-label="Message">${esc(r.message||"–")}</td></tr>`).join("");
+  const slimSize=d.slimFile?.size,rawSize=d.rawFile?.size;
+  const sizeSub=rawSize?`vs ${fmtBytes(rawSize)} raw`:"No file yet";
+  const syncBtn=`<button class="btn pri" id="sync-churches" type="button"${d.configured?"":" disabled"}>Sync now</button>`;
+  const errBanner=d.lastStatus==="failed"&&d.lastError?`<div class="panel err-panel"><span><b>Last sync failed:</b> ${esc(d.lastError)}</span></div>`:"";
+  const configNotice=!d.configured?`<div class="panel"><p class="hint" style="margin:0">Remote sync is not configured yet. Set <code>CHURCHES_SOURCE_URL</code> (and <code>GITHUB_TOKEN</code> if private) on the server to enable manual and daily sync.</p></div>`:"";
+  const filesHtml=`<div class="row" style="margin-top:10px"><div><p style="margin:0 0 4px"><b>Slim mobile JSON</b></p>${d.slimFile?`<p style="margin:0"><a href="${esc(d.slimFile.url)}" target="_blank" rel="noopener">${esc(d.slimFile.name)}</a> <span class="hint">(${fmtBytes(slimSize)})</span></p>`:'<p class="hint" style="margin:0">Not generated yet.</p>'}</div><div><p style="margin:0 0 4px"><b>Full raw JSON</b></p>${d.rawFile?`<p style="margin:0"><a href="${esc(d.rawFile.url)}" target="_blank" rel="noopener">${esc(d.rawFile.name)}</a> <span class="hint">(${fmtBytes(rawSize)})</span></p>`:'<p class="hint" style="margin:0">Not synced yet.</p>'}</div></div><div class="row" style="margin-top:16px"><div><span class="hint">Auto-sync</span><br><b>${d.autoSyncEnabled?"Enabled":"Disabled"}</b></div><div><span class="hint">Schedule</span><br><b>${esc(d.scheduleUtc||"–")}</b></div><div><span class="hint">Source URL</span><br><b>${d.configured?"Configured":"Not set"}</b></div><div><span class="hint">GitHub token</span><br><b>${d.hasToken?"Configured":"Not set"}</b></div></div>`;
+  $("#app").innerHTML=head("Churches","Daily synced directory for the mobile app.",syncBtn)+errBanner+configNotice+`<div class="tiles"><div class="tile"><span>Total churches</span><b>${Number(d.churchCount||0).toLocaleString()}</b></div><div class="tile"><span>Version</span><b>${d.version?"v"+d.version:"–"}</b></div><div class="tile"><span>Last synced</span><b style="font-size:19px">${d.lastSyncedAt?fmtDateTime(d.lastSyncedAt):"Never"}</b></div><div class="tile"><span>Mobile file size</span><b>${d.slimFile?fmtBytes(slimSize):"–"}</b><span class="hint">${esc(sizeSub)}</span></div></div><div class="panel"><h2>Files &amp; auto-sync</h2>${filesHtml}</div><div class="panel"><h2>Categories</h2>${catRows||empty("No churches synced yet.")}</div><div class="panel tw"><h2>Recent sync runs</h2><table><thead><tr><th>Time</th><th>Status</th><th>Churches</th><th>Version</th><th>Message</th></tr></thead><tbody>${runs||'<tr><td colspan="5" class="empty">No sync runs yet.</td></tr>'}</tbody></table></div>`;
+  const btn=$("#sync-churches");
+  if(btn&&d.configured)btn.onclick=async()=>{btn.disabled=true;btn.textContent="Syncing…";try{const res=await api("/admin/churches/sync",{method:"POST",body:JSON.stringify({force:false})});toast(res.changed?`Published v${res.run.version} (${res.run.churchCount} churches).`:"No changes detected.");await churchesView()}catch(e){toast(e.message);await churchesView()}};
+}
+route();
+
+</script>
+</body>
+</html>
+```

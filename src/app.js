@@ -1,0 +1,87 @@
+const express = require('express');
+const path = require('path');
+const db = require('./db');
+const { wrap } = require('./util');
+
+const app = express();
+app.disable('x-powered-by');
+app.use((req, res, next) => { // optional CORS for the admin web interface
+  const o = process.env.CORS_ORIGIN;
+  if (o) {
+    res.set({ 'Access-Control-Allow-Origin': o, 'Access-Control-Allow-Headers': 'Authorization, Content-Type', 'Access-Control-Allow-Methods': 'GET,POST,PUT,DELETE,OPTIONS' });
+    if (req.method === 'OPTIONS') return res.status(204).end();
+  }
+  next();
+});
+app.use(express.json({ limit: '1mb' }));
+
+// Downloads for the apps. Paid prayer files are downloadable by design: the app keeps them locked until the user has paid.
+// File ids are random and files never change, so they can be cached for good.
+app.get('/files/:id', wrap((req, res) => {
+  const f = db.prepare('SELECT * FROM files WHERE id=?').get(req.params.id);
+  if (!f) return res.status(404).json({ error: 'Not found' });
+  res.set({ ETag: `"${f.sha256}"`, 'Cache-Control': 'public, max-age=31536000, immutable', 'Content-Type': f.mime || 'application/octet-stream',
+    'Content-Disposition': `inline; filename="${encodeURIComponent(f.original_name || f.id)}"` });
+  if (req.get('If-None-Match') === `"${f.sha256}"`) return res.status(304).end();
+  res.sendFile(path.join(db.UPLOADS, f.id));
+}));
+
+app.use('/api/v1', require('./appApi'));
+app.use('/admin', require('./adminApi'));
+app.get('/health', (req, res) => res.json({ ok: true }));
+
+// Public read-only listing of published legal documents for the landing page
+app.get('/public/legal', wrap((req, res) => {
+  const rows = db.prepare(`SELECT doc_type, lang, published_json FROM legal_documents
+    WHERE status='published' AND published_json IS NOT NULL ORDER BY doc_type, lang`).all();
+  const documents = rows.map((row) => {
+    const p = JSON.parse(row.published_json);
+    const f = p.file || {};
+    return {
+      id: p.id || `${row.doc_type}:${row.lang}`,
+      docType: row.doc_type,
+      lang: row.lang,
+      version: p.version || 0,
+      publishedAt: p.publishedAt || null,
+      file: f.id ? {
+        id: f.id,
+        url: `/files/${f.id}`,
+        mime: f.mime || 'application/octet-stream',
+        name: f.originalName || f.name || `${row.doc_type}-${row.lang}`,
+      } : null,
+    };
+  });
+  res.set({ 'Cache-Control': 'no-cache' });
+  res.json({ documents });
+}));
+
+// Serve static assets from ../public (explicit routes handle / and /control)
+const PUBLIC_DIR = path.join(__dirname, '..', 'public');
+app.use(express.static(PUBLIC_DIR, {
+  index: false,
+  etag: true,
+  setHeaders: (res, filePath) => {
+    if (filePath.endsWith('index.html') || filePath.endsWith('control.html')) {
+      res.setHeader('Cache-Control', 'no-store');
+    }
+  },
+}));
+app.get('/', (req, res) => {
+  res.setHeader('Cache-Control', 'no-store');
+  res.sendFile(path.join(PUBLIC_DIR, 'index.html'));
+});
+app.get(['/control', '/control/'], (req, res) => {
+  res.setHeader('Cache-Control', 'no-store');
+  res.sendFile(path.join(PUBLIC_DIR, 'control.html'));
+});
+
+app.use((req, res) => res.status(404).json({ error: 'Not found' }));
+app.use((err, req, res, next) => {
+  if (err.code === 'SQLITE_CONSTRAINT_UNIQUE') return res.status(409).json({ error: 'That value already exists' });
+  if (err.name === 'MulterError') return res.status(400).json({ error: err.message });
+  if (err.status) return res.status(err.status).json({ error: err.message });
+  console.error(err);
+  res.status(500).json({ error: 'Server error' });
+});
+
+module.exports = app;
