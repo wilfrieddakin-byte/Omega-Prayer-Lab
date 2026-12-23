@@ -357,18 +357,17 @@
       white-space: nowrap;
     }
 
-    /* Legal Reader Modal */
+    /* Full-Screen Legal Documents Page */
     .legal-overlay {
       position: fixed;
       inset: 0;
       z-index: 100;
       display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      background: rgba(40, 29, 43, 0.58);
-      backdrop-filter: blur(5px);
-      -webkit-backdrop-filter: blur(5px);
+      flex-direction: column;
+      width: 100vw;
+      height: 100dvh;
+      padding: 0;
+      background: var(--linen);
     }
 
     .legal-overlay[hidden] {
@@ -376,79 +375,92 @@
     }
 
     .legal-dialog {
-      width: min(100%, 820px);
-      height: min(86dvh, 720px);
+      width: 100%;
+      height: 100dvh;
       display: flex;
       flex-direction: column;
-      border-radius: 22px;
+      border-radius: 0;
       overflow: hidden;
       background: var(--linen);
-      border: 1px solid var(--universal-stroke);
-      box-shadow: 0 28px 64px rgba(40, 29, 43, 0.34);
+      border: none;
+      box-shadow: none;
     }
 
     .legal-header {
       flex: 0 0 auto;
-      padding: 16px 22px 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
+      width: 100%;
       background: #F6EADB;
       border-bottom: 1px solid var(--universal-stroke);
     }
 
-    .legal-title-wrap {
+    .legal-header-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 12px 28px;
       display: flex;
-      flex-direction: column;
-      gap: 2px;
-      min-width: 0;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
     }
 
-    .legal-title {
-      margin: 0;
-      font-family: var(--font-display);
-      font-size: 1.24rem;
-      font-weight: 500;
-      color: var(--deep-umber);
-    }
-
-    .legal-meta {
-      font-size: 0.74rem;
-      color: rgba(84, 68, 53, 0.78);
-    }
-
-    .legal-close {
-      width: 34px;
-      height: 34px;
-      border-radius: 999px;
-      border: 1px solid var(--universal-stroke);
-      background: var(--sand-dune);
-      color: var(--deep-umber);
-      font-size: 1.25rem;
-      line-height: 1;
+    .legal-home {
       display: inline-flex;
       align-items: center;
-      justify-content: center;
+      gap: 10px;
+      padding: 4px 10px 4px 4px;
+      border: none;
+      border-radius: 12px;
+      background: transparent;
+      color: var(--deep-umber);
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 500;
       cursor: pointer;
-      flex-shrink: 0;
-      transition: background-color 0.16s ease;
+      transition: background-color 0.16s ease, opacity 0.16s ease;
     }
 
-    .legal-close:hover {
-      background: #DFCEB2;
+    .legal-home:hover {
+      background: rgba(195, 162, 158, 0.22);
+    }
+
+    .legal-home:focus-visible {
+      outline: 2px solid var(--vintage-lavender);
+      outline-offset: 2px;
+    }
+
+    .legal-home img {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      box-shadow: 0 2px 8px rgba(84, 68, 53, 0.14), 0 0 0 1px var(--universal-stroke);
+      flex-shrink: 0;
+    }
+
+    .legal-lang-toggle {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px;
+      border-radius: 999px;
+      background: rgba(195, 162, 158, 0.28);
+      border: 1px solid var(--universal-stroke);
     }
 
     .legal-toolbar {
       flex: 0 0 auto;
-      padding: 10px 22px;
+      width: 100%;
+      background: rgba(232, 219, 197, 0.34);
+      border-bottom: 1px solid var(--universal-stroke);
+    }
+
+    .legal-toolbar-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 10px 28px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 10px;
-      background: rgba(232, 219, 197, 0.34);
-      border-bottom: 1px solid var(--universal-stroke);
+      gap: 10px 16px;
     }
 
     .legal-tabs {
@@ -476,12 +488,25 @@
       color: var(--pure-white);
     }
 
+    .legal-toolbar-right {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px 14px;
+    }
+
+    .legal-meta {
+      font-size: 0.76rem;
+      color: rgba(84, 68, 53, 0.78);
+    }
+
     .legal-open-raw {
       font-size: 0.78rem;
       font-weight: 500;
       color: var(--vintage-lavender);
       text-decoration: none;
       border-bottom: 1px solid rgba(141, 107, 148, 0.4);
+      white-space: nowrap;
     }
 
     .legal-open-raw[hidden] {
@@ -493,7 +518,7 @@
       min-height: 0;
       position: relative;
       overflow: auto;
-      background: var(--pure-white);
+      background: var(--linen);
     }
 
     .legal-state {
@@ -519,8 +544,9 @@
     }
 
     .legal-text {
-      margin: 0;
-      padding: 24px 28px;
+      margin: 0 auto;
+      max-width: 860px;
+      padding: 32px 28px 48px;
       font-family: var(--font-display);
       font-size: 0.96rem;
       line-height: 1.72;
@@ -532,7 +558,9 @@
     }
 
     .legal-json {
-      padding: 26px 30px 36px;
+      margin: 0 auto;
+      max-width: 860px;
+      padding: 32px 28px 56px;
       background: var(--linen);
       min-height: 100%;
       color: var(--deep-umber);
@@ -715,22 +743,23 @@
       }
 
       .legal-overlay {
-        padding: 10px;
+        padding: 0;
       }
 
       .legal-dialog {
-        height: 90dvh;
-        border-radius: 18px;
+        height: 100dvh;
+        border-radius: 0;
       }
 
-      .legal-header,
-      .legal-toolbar {
-        padding-left: 14px;
-        padding-right: 14px;
+      .legal-header-inner,
+      .legal-toolbar-inner {
+        padding-left: 16px;
+        padding-right: 16px;
       }
 
-      .legal-text {
-        padding: 18px 16px;
+      .legal-text,
+      .legal-json {
+        padding: 22px 18px 40px;
       }
     }
   </style>
@@ -819,23 +848,33 @@
     </div>
   </footer>
 
-  <!-- Legal Documents Reader Modal -->
-  <div class="legal-overlay" id="legal-overlay" role="dialog" aria-modal="true" aria-labelledby="legal-modal-title" hidden>
+  <!-- Full-Screen Legal Documents Page -->
+  <div class="legal-overlay" id="legal-overlay" role="dialog" aria-modal="true" aria-label="Legal Documents" hidden>
     <div class="legal-dialog">
-      <div class="legal-header">
-        <div class="legal-title-wrap">
-          <h2 class="legal-title" id="legal-modal-title" data-i18n="legalTitle">Legal Documents</h2>
-          <div class="legal-meta" id="legal-meta"></div>
+      <header class="legal-header">
+        <div class="legal-header-inner">
+          <button type="button" class="legal-home" id="close-legal" aria-label="Home — Omega Prayer">
+            <img src="./omega-logo.svg" alt="" />
+            <span>Omega Prayer</span>
+          </button>
+          <div class="legal-lang-toggle" role="group" aria-label="Language">
+            <button type="button" class="lang-btn" id="legal-btn-en" aria-pressed="true">EN</button>
+            <button type="button" class="lang-btn" id="legal-btn-fr" aria-pressed="false">FR</button>
+          </div>
         </div>
-        <button type="button" class="legal-close" id="close-legal" aria-label="Close">×</button>
-      </div>
+      </header>
 
       <div class="legal-toolbar">
-        <div class="legal-tabs" role="tablist">
-          <button type="button" class="legal-tab" role="tab" id="tab-privacy" aria-selected="true" data-doc-type="privacy" data-i18n="tabPrivacy">Data Policy</button>
-          <button type="button" class="legal-tab" role="tab" id="tab-terms" aria-selected="false" data-doc-type="terms" data-i18n="tabTerms">User Agreement</button>
+        <div class="legal-toolbar-inner">
+          <div class="legal-tabs" role="tablist">
+            <button type="button" class="legal-tab" role="tab" id="tab-privacy" aria-selected="true" data-doc-type="privacy" data-i18n="tabPrivacy">Data Policy</button>
+            <button type="button" class="legal-tab" role="tab" id="tab-terms" aria-selected="false" data-doc-type="terms" data-i18n="tabTerms">User Agreement</button>
+          </div>
+          <div class="legal-toolbar-right">
+            <span class="legal-meta" id="legal-meta"></span>
+            <a class="legal-open-raw" id="legal-open-raw" href="#legal" target="_blank" rel="noopener noreferrer" hidden data-i18n="openDocument">Open file ↗</a>
+          </div>
         </div>
-        <a class="legal-open-raw" id="legal-open-raw" href="#legal" target="_blank" rel="noopener noreferrer" hidden data-i18n="openDocument">Open file ↗</a>
       </div>
 
       <div class="legal-body" id="legal-body"></div>
@@ -892,6 +931,8 @@
 
     const btnEn = document.getElementById('btn-en');
     const btnFr = document.getElementById('btn-fr');
+    const legalBtnEn = document.getElementById('legal-btn-en');
+    const legalBtnFr = document.getElementById('legal-btn-fr');
     const openLegalBtn = document.getElementById('open-legal');
     const closeLegalBtn = document.getElementById('close-legal');
     const legalOverlay = document.getElementById('legal-overlay');
@@ -910,6 +951,8 @@
       document.documentElement.lang = currentLang;
       btnEn.setAttribute('aria-pressed', String(currentLang === 'en'));
       btnFr.setAttribute('aria-pressed', String(currentLang === 'fr'));
+      legalBtnEn.setAttribute('aria-pressed', String(currentLang === 'en'));
+      legalBtnFr.setAttribute('aria-pressed', String(currentLang === 'fr'));
       document.querySelectorAll('[data-i18n]').forEach((el) => {
         const key = el.getAttribute('data-i18n');
         if (copy[currentLang][key]) el.textContent = copy[currentLang][key];
@@ -1117,15 +1160,14 @@
 
     btnEn.addEventListener('click', () => setLanguage('en'));
     btnFr.addEventListener('click', () => setLanguage('fr'));
+    legalBtnEn.addEventListener('click', () => setLanguage('en'));
+    legalBtnFr.addEventListener('click', () => setLanguage('fr'));
 
     openLegalBtn.addEventListener('click', (e) => {
       e.preventDefault();
       openLegalModal(activeDocType);
     });
     closeLegalBtn.addEventListener('click', closeLegalModal);
-    legalOverlay.addEventListener('click', (e) => {
-      if (e.target === legalOverlay) closeLegalModal();
-    });
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && !legalOverlay.hidden) closeLegalModal();
     });
