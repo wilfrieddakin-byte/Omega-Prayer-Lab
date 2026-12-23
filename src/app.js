@@ -1,7 +1,10 @@
 const express = require('express');
+const fs = require('fs');
 const path = require('path');
 const db = require('./db');
 const { wrap } = require('./util');
+let seo = null;
+try { seo = require('./seo'); } catch { seo = null; }
 
 const app = express();
 app.disable('x-powered-by');
@@ -96,9 +99,35 @@ app.use(express.static(PUBLIC_DIR, {
     }
   },
 }));
+// SEO & indexing endpoints (active once src/seo.js is present)
+app.get('/sitemap.xml', wrap((req, res) => {
+  if (!seo) return res.status(503).type('text/plain').send('src/seo.js is missing.');
+  res.set({ 'Content-Type': 'application/xml; charset=utf-8', 'Cache-Control': 'no-cache' });
+  res.send(seo.buildSitemapXml(req));
+}));
+app.get('/robots.txt', wrap((req, res) => {
+  if (!seo) return res.status(503).type('text/plain').send('src/seo.js is missing.');
+  res.set({ 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-cache' });
+  res.send(seo.buildRobotsTxt(req));
+}));
+app.get('/:key([a-zA-Z0-9-]{8,128}).txt', wrap((req, res, next) => {
+  if (!seo) return next();
+  const cfg = seo.getConfig(req);
+  if (!cfg.indexnowKey || req.params.key !== cfg.indexnowKey) return next();
+  res.set({ 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-cache' });
+  res.send(cfg.indexnowKey);
+}));
+
 app.get('/', (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
-  res.sendFile(path.join(PUBLIC_DIR, 'index.html'));
+  const indexPath = path.join(PUBLIC_DIR, 'index.html');
+  if (!seo) return res.sendFile(indexPath);
+  try {
+    const html = fs.readFileSync(indexPath, 'utf8');
+    res.type('html').send(seo.injectMetaTags(html, req));
+  } catch {
+    res.sendFile(indexPath);
+  }
 });
 app.get(['/control', '/control/'], (req, res) => {
   res.setHeader('Cache-Control', 'no-store');

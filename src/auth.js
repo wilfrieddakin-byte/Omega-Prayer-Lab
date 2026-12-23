@@ -6,7 +6,7 @@ const SECRET = process.env.TOKEN_SECRET || (() => {
   console.warn('TOKEN_SECRET is not set: using a random secret, admin sessions end on restart.');
   return crypto.randomBytes(32).toString('hex');
 })();
-const SECTIONS = ['stats', 'prayers', 'citations', 'churches', 'campaigns', 'legal', 'admins', 'settings'];
+const SECTIONS = ['stats', 'prayers', 'citations', 'churches', 'campaigns', 'legal', 'seo', 'admins', 'settings'];
 
 const hashPassword = (pw) => {
   const salt = crypto.randomBytes(16);

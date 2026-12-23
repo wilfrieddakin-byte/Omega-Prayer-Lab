@@ -128,4 +128,21 @@ ch.post('/sync', wrap(async (req, res) => {
 }));
 r.use('/churches', ch);
 
+// ---- SEO & Indexing --------------------------------------------------------
+let seo = null;
+try { seo = require('./seo'); } catch { seo = null; }
+const seoRouter = express.Router();
+seoRouter.use(requireSection('seo'));
+const ensureSeo = () => {
+  if (!seo) throw new HttpError(503, 'src/seo.js is missing. Save src/seo.js and restart the server.');
+  return seo;
+};
+seoRouter.get('/', wrap((req, res) => res.json(ensureSeo().getConfig(req))));
+seoRouter.put('/', wrap((req, res) => res.json(ensureSeo().saveConfig(req.body || {}))));
+seoRouter.post('/indexnow/key', wrap((req, res) => res.json(ensureSeo().generateIndexNowKey())));
+seoRouter.post('/indexnow/submit', wrap(async (req, res) => {
+  res.json(await ensureSeo().submitIndexNow(req));
+}));
+r.use('/seo', seoRouter);
+
 module.exports = r;
