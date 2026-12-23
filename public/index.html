@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -68,59 +68,37 @@
     }
 
     .lang-switch {
-      position: relative;
-      display: inline-grid;
-      grid-template-columns: 1fr 1fr;
+      display: inline-flex;
       align-items: center;
-      width: 78px;
+      justify-content: center;
+      min-width: 46px;
       height: 32px;
-      padding: 3px;
+      padding: 0 14px;
       border-radius: 999px;
       border: 1px solid var(--universal-stroke);
-      background: rgba(195, 162, 158, 0.28);
-      cursor: pointer;
+      background: var(--sand-dune);
+      color: var(--deep-umber);
       font-family: var(--font-ui);
-      font-size: 0.72rem;
+      font-size: 0.78rem;
       font-weight: 600;
-      letter-spacing: 0.04em;
-      color: rgba(84, 68, 53, 0.72);
-      transition: background-color 0.2s ease;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      box-shadow: 0 1px 4px rgba(84, 68, 53, 0.12);
+      transition: background-color 0.18s ease, transform 0.15s ease;
+    }
+
+    .lang-switch:hover {
+      background: #DFCEB2;
+      transform: translateY(-1px);
+    }
+
+    .lang-switch:active {
+      transform: translateY(0);
     }
 
     .lang-switch:focus-visible {
       outline: 2px solid var(--vintage-lavender);
       outline-offset: 2px;
-    }
-
-    .lang-switch-thumb {
-      position: absolute;
-      top: 3px;
-      left: 3px;
-      width: calc(50% - 3px);
-      height: calc(100% - 6px);
-      border-radius: 999px;
-      background: var(--vintage-lavender);
-      box-shadow: 0 2px 6px rgba(40, 29, 43, 0.22);
-      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
-      pointer-events: none;
-    }
-
-    .lang-switch[aria-checked="true"] .lang-switch-thumb {
-      transform: translateX(100%);
-    }
-
-    .lang-switch-label {
-      position: relative;
-      z-index: 1;
-      text-align: center;
-      line-height: 1;
-      user-select: none;
-      transition: color 0.18s ease;
-    }
-
-    .lang-switch[aria-checked="false"] .lang-switch-label[data-lang="en"],
-    .lang-switch[aria-checked="true"] .lang-switch-label[data-lang="fr"] {
-      color: var(--pure-white);
     }
 
     /* Main split hero filling remaining viewport */
@@ -779,11 +757,7 @@
 </head>
 <body>
   <div class="lang-switch-wrap">
-    <button type="button" class="lang-switch" id="lang-switch-home" role="switch" aria-checked="false" aria-label="Switch language between English and French">
-      <span class="lang-switch-thumb" aria-hidden="true"></span>
-      <span class="lang-switch-label" data-lang="en">EN</span>
-      <span class="lang-switch-label" data-lang="fr">FR</span>
-    </button>
+    <button type="button" class="lang-switch" id="lang-switch-home" aria-label="Switch to English">EN</button>
   </div>
 
   <main>
@@ -873,11 +847,7 @@
             <img src="./omega-logo.svg" alt="" />
             <span>Omega Prayer</span>
           </button>
-          <button type="button" class="lang-switch" id="lang-switch-legal" role="switch" aria-checked="false" aria-label="Switch language between English and French">
-            <span class="lang-switch-thumb" aria-hidden="true"></span>
-            <span class="lang-switch-label" data-lang="en">EN</span>
-            <span class="lang-switch-label" data-lang="fr">FR</span>
-          </button>
+          <button type="button" class="lang-switch" id="lang-switch-legal" aria-label="Switch to English">EN</button>
         </div>
       </header>
 
@@ -939,7 +909,7 @@
       },
     };
 
-    let currentLang = 'en';
+    let currentLang = 'fr';
     let activeDocType = 'privacy';
     let legalDocsCache = null;
 
@@ -960,9 +930,12 @@
     function setLanguage(lang) {
       currentLang = copy[lang] ? lang : 'en';
       document.documentElement.lang = currentLang;
-      const isFr = String(currentLang === 'fr');
-      langSwitchHome.setAttribute('aria-checked', isFr);
-      langSwitchLegal.setAttribute('aria-checked', isFr);
+      const nextLabel = currentLang === 'fr' ? 'EN' : 'FR';
+      const nextAria = currentLang === 'fr' ? 'Switch to English' : 'Passer en français';
+      langSwitchHome.textContent = nextLabel;
+      langSwitchHome.setAttribute('aria-label', nextAria);
+      langSwitchLegal.textContent = nextLabel;
+      langSwitchLegal.setAttribute('aria-label', nextAria);
       document.querySelectorAll('[data-i18n]').forEach((el) => {
         const key = el.getAttribute('data-i18n');
         if (copy[currentLang][key]) el.textContent = copy[currentLang][key];
@@ -1188,9 +1161,7 @@
       renderLegalDoc();
     });
 
-    if ((navigator.language || '').toLowerCase().startsWith('fr')) {
-      setLanguage('fr');
-    }
+    setLanguage('fr');
 
     const playStoreLink = document.getElementById('play-store-link');
     playStoreLink.addEventListener('click', (e) => {
