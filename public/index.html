@@ -101,8 +101,80 @@
       outline-offset: 2px;
     }
 
+    /* Subtle ambient white birds in background */
+    .sky-birds {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .bird {
+      position: absolute;
+      left: -120px;
+      top: var(--bird-top, 20%);
+      width: var(--bird-size, 42px);
+      height: auto;
+      opacity: var(--bird-opacity, 0.72);
+      filter: drop-shadow(0 3px 6px rgba(84, 68, 53, 0.08));
+      will-change: transform;
+      animation: bird-glide var(--bird-duration, 26s) linear var(--bird-delay, 0s) infinite;
+    }
+
+    .bird svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      overflow: visible;
+      animation: bird-bob var(--bird-bob, 4.2s) ease-in-out var(--bird-delay, 0s) infinite;
+    }
+
+    .bird .wing-left {
+      transform-origin: 24px 16px;
+      animation: flap-left var(--bird-flap, 0.95s) ease-in-out var(--bird-flap-delay, 0s) infinite;
+    }
+
+    .bird .wing-right {
+      transform-origin: 24px 16px;
+      animation: flap-right var(--bird-flap, 0.95s) ease-in-out var(--bird-flap-delay, 0s) infinite;
+    }
+
+    .bird-1 { --bird-top: 14%; --bird-size: 46px; --bird-opacity: 0.82; --bird-duration: 24s; --bird-delay: -3s;  --bird-bob: 4.4s; --bird-flap: 0.92s; --bird-flap-delay: -0.2s; }
+    .bird-2 { --bird-top: 22%; --bird-size: 32px; --bird-opacity: 0.62; --bird-duration: 29s; --bird-delay: -11s; --bird-bob: 5.1s; --bird-flap: 1.08s; --bird-flap-delay: -0.5s; }
+    .bird-3 { --bird-top: 11%; --bird-size: 26px; --bird-opacity: 0.48; --bird-duration: 34s; --bird-delay: -19s; --bird-bob: 5.8s; --bird-flap: 1.18s; --bird-flap-delay: -0.1s; }
+    .bird-4 { --bird-top: 34%; --bird-size: 38px; --bird-opacity: 0.66; --bird-duration: 27s; --bird-delay: -15s; --bird-bob: 4.7s; --bird-flap: 0.98s; --bird-flap-delay: -0.35s; }
+    .bird-5 { --bird-top: 28%; --bird-size: 22px; --bird-opacity: 0.42; --bird-duration: 38s; --bird-delay: -6s;  --bird-bob: 6.2s; --bird-flap: 1.24s; --bird-flap-delay: -0.6s; }
+
+    @keyframes bird-glide {
+      0%   { transform: translate3d(0, 0, 0); }
+      25%  { transform: translate3d(calc(28vw + 40px), -14px, 0); }
+      50%  { transform: translate3d(calc(56vw + 80px), 8px, 0); }
+      75%  { transform: translate3d(calc(84vw + 120px), -10px, 0); }
+      100% { transform: translate3d(calc(112vw + 180px), 4px, 0); }
+    }
+
+    @keyframes bird-bob {
+      0%, 100% { transform: translateY(0) rotate(-2deg); }
+      50%      { transform: translateY(-7px) rotate(2deg); }
+    }
+
+    @keyframes flap-left {
+      0%, 100% { transform: rotate(-18deg) scaleY(0.95); }
+      45%      { transform: rotate(22deg) scaleY(0.72); }
+      70%      { transform: rotate(-6deg) scaleY(1); }
+    }
+
+    @keyframes flap-right {
+      0%, 100% { transform: rotate(18deg) scaleY(0.95); }
+      45%      { transform: rotate(-22deg) scaleY(0.72); }
+      70%      { transform: rotate(6deg) scaleY(1); }
+    }
+
     /* Main split hero filling remaining viewport */
     main {
+      position: relative;
+      z-index: 2;
       flex: 1 1 auto;
       min-height: 0;
       width: 100%;
@@ -262,6 +334,9 @@
       display: flex;
       align-items: center;
       justify-content: center;
+      perspective: 1150px;
+      transform-style: preserve-3d;
+      cursor: pointer;
     }
 
     .phone {
@@ -273,11 +348,18 @@
       filter: drop-shadow(0 22px 34px rgba(40, 29, 43, 0.24));
       user-select: none;
       -webkit-user-drag: none;
+      transform-style: preserve-3d;
+      will-change: transform, filter, opacity;
+      transition:
+        transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+        filter 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.45s ease;
     }
 
     .phone-primary {
       z-index: 3;
       height: 100%;
+      transform: translateZ(0) scale(1);
     }
 
     .phone-side {
@@ -288,15 +370,88 @@
     }
 
     .phone-left {
-      transform: translateX(-34%) translateY(4%) rotate(-5deg);
+      transform: translateX(-34%) translateY(4%) rotateZ(-5deg) rotateY(0deg) scale(1);
     }
 
     .phone-right {
-      transform: translateX(34%) translateY(4%) rotate(5deg);
+      transform: translateX(34%) translateY(4%) rotateZ(5deg) rotateY(0deg) scale(1);
+    }
+
+    /* 3D hover spread (default balanced / center hover) */
+    .phone-stack:hover .phone-primary,
+    .phone-stack.hover-center .phone-primary {
+      transform: translateZ(36px) scale(1.055);
+      filter: drop-shadow(0 30px 44px rgba(40, 29, 43, 0.3));
+    }
+
+    .phone-stack:hover .phone-left,
+    .phone-stack.hover-center .phone-left {
+      transform: translateX(-48%) translateY(2%) rotateZ(-8deg) rotateY(10deg) scale(1.03);
+      opacity: 0.99;
+      filter: drop-shadow(0 22px 32px rgba(40, 29, 43, 0.24));
+    }
+
+    .phone-stack:hover .phone-right,
+    .phone-stack.hover-center .phone-right {
+      transform: translateX(48%) translateY(2%) rotateZ(8deg) rotateY(-10deg) scale(1.03);
+      opacity: 0.99;
+      filter: drop-shadow(0 22px 32px rgba(40, 29, 43, 0.24));
+    }
+
+    /* Cursor on the right phone: right phone reveals itself more */
+    .phone-stack.hover-right .phone-primary {
+      transform: translateX(-4%) translateZ(26px) scale(1.035) rotateY(4deg);
+      filter: drop-shadow(0 26px 40px rgba(40, 29, 43, 0.28));
+    }
+
+    .phone-stack.hover-right .phone-right {
+      z-index: 2;
+      transform: translateX(58%) translateY(0%) rotateZ(10deg) rotateY(-16deg) scale(1.08);
+      opacity: 1;
+      filter: drop-shadow(0 26px 38px rgba(40, 29, 43, 0.28));
+    }
+
+    .phone-stack.hover-right .phone-left {
+      z-index: 1;
+      transform: translateX(-39%) translateY(4%) rotateZ(-6deg) rotateY(6deg) scale(0.99);
+      opacity: 0.9;
+    }
+
+    /* Cursor on the left phone: left phone reveals itself more */
+    .phone-stack.hover-left .phone-primary {
+      transform: translateX(4%) translateZ(26px) scale(1.035) rotateY(-4deg);
+      filter: drop-shadow(0 26px 40px rgba(40, 29, 43, 0.28));
+    }
+
+    .phone-stack.hover-left .phone-left {
+      z-index: 2;
+      transform: translateX(-58%) translateY(0%) rotateZ(-10deg) rotateY(16deg) scale(1.08);
+      opacity: 1;
+      filter: drop-shadow(0 26px 38px rgba(40, 29, 43, 0.28));
+    }
+
+    .phone-stack.hover-left .phone-right {
+      z-index: 1;
+      transform: translateX(39%) translateY(4%) rotateZ(6deg) rotateY(-6deg) scale(0.99);
+      opacity: 0.9;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .bird, .bird svg, .bird .wing-left, .bird .wing-right {
+        animation: none !important;
+      }
+      .sky-birds {
+        display: none;
+      }
+      .phone {
+        transition: none;
+      }
     }
 
     /* Footer (Deep Lavender Night #281D2B) */
     footer {
+      position: relative;
+      z-index: 3;
       flex: 0 0 auto;
       width: 100%;
       background: var(--deep-lavender-night);
@@ -756,6 +911,33 @@
   </style>
 </head>
 <body>
+  <div class="sky-birds" aria-hidden="true">
+    <div class="bird bird-1"><svg viewBox="0 0 48 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path class="wing-left" d="M24 16C18 11 11 9 2 12C9 14 16 17 24 18Z" fill="#FFFDF9"/>
+        <path class="wing-right" d="M24 16C30 11 37 9 46 12C39 14 32 17 24 18Z" fill="#FFFDF9"/>
+        <ellipse cx="24" cy="17" rx="3.2" ry="1.4" fill="#FFFDF9"/>
+      </svg></div>
+    <div class="bird bird-2"><svg viewBox="0 0 48 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path class="wing-left" d="M24 16C18 11 11 9 2 12C9 14 16 17 24 18Z" fill="#FFFDF9"/>
+        <path class="wing-right" d="M24 16C30 11 37 9 46 12C39 14 32 17 24 18Z" fill="#FFFDF9"/>
+        <ellipse cx="24" cy="17" rx="3.2" ry="1.4" fill="#FFFDF9"/>
+      </svg></div>
+    <div class="bird bird-3"><svg viewBox="0 0 48 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path class="wing-left" d="M24 16C18 11 11 9 2 12C9 14 16 17 24 18Z" fill="#FFFDF9"/>
+        <path class="wing-right" d="M24 16C30 11 37 9 46 12C39 14 32 17 24 18Z" fill="#FFFDF9"/>
+        <ellipse cx="24" cy="17" rx="3.2" ry="1.4" fill="#FFFDF9"/>
+      </svg></div>
+    <div class="bird bird-4"><svg viewBox="0 0 48 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path class="wing-left" d="M24 16C18 11 11 9 2 12C9 14 16 17 24 18Z" fill="#FFFDF9"/>
+        <path class="wing-right" d="M24 16C30 11 37 9 46 12C39 14 32 17 24 18Z" fill="#FFFDF9"/>
+        <ellipse cx="24" cy="17" rx="3.2" ry="1.4" fill="#FFFDF9"/>
+      </svg></div>
+    <div class="bird bird-5"><svg viewBox="0 0 48 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path class="wing-left" d="M24 16C18 11 11 9 2 12C9 14 16 17 24 18Z" fill="#FFFDF9"/>
+        <path class="wing-right" d="M24 16C30 11 37 9 46 12C39 14 32 17 24 18Z" fill="#FFFDF9"/>
+        <ellipse cx="24" cy="17" rx="3.2" ry="1.4" fill="#FFFDF9"/>
+      </svg></div>
+  </div>
   <div class="lang-switch-wrap">
     <button type="button" class="lang-switch" id="lang-switch-home" aria-label="Switch to English">EN</button>
   </div>
@@ -1211,6 +1393,28 @@
         if (/^https?:\/\/\S+$/i.test(url)) playStoreLink.href = url;
       })
       .catch(() => {});
+
+    const phoneStack = document.querySelector('.phone-stack');
+    if (phoneStack) {
+      const clearPhoneHover = () => {
+        phoneStack.classList.remove('hover-left', 'hover-center', 'hover-right');
+      };
+      phoneStack.addEventListener('pointermove', (e) => {
+        if (e.pointerType !== 'mouse') return;
+        const rect = phoneStack.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / Math.max(rect.width, 1);
+        clearPhoneHover();
+        if (x < 0.36) {
+          phoneStack.classList.add('hover-left');
+        } else if (x > 0.64) {
+          phoneStack.classList.add('hover-right');
+        } else {
+          phoneStack.classList.add('hover-center');
+        }
+      });
+      phoneStack.addEventListener('pointerleave', clearPhoneHover);
+      phoneStack.addEventListener('pointercancel', clearPhoneHover);
+    }
 
     if (window.location.hash === '#terms') {
       openLegalModal('terms');
