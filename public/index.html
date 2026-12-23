@@ -101,25 +101,71 @@
       outline-offset: 2px;
     }
 
-    /* Subtle ambient white birds in background */
-    .sky-birds {
+    /* Global smooth pointer parallax variables */
+    :root {
+      --mx: 0;
+      --my: 0;
+    }
+
+    /* Flat drifting clouds across the upper sky with clearly distinct speeds */
+    .sky-clouds {
       position: fixed;
-      inset: 0;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 28vh;
       z-index: 0;
       overflow: hidden;
       pointer-events: none;
+      opacity: 0.5;
+      filter: blur(5px);
+      transform: translate3d(calc(var(--mx) * -16px), calc(var(--my) * -6px), 0);
+      transition: transform 0.25s ease-out;
+      will-change: transform;
+    }
+
+    .cloud {
+      position: absolute;
+      left: -400px;
+      top: var(--cloud-top, 4%);
+      width: var(--cloud-w, 280px);
+      height: auto;
+      opacity: var(--cloud-opacity, 0.78);
+      will-change: transform;
+      animation: cloud-drift var(--cloud-duration, 60s) linear var(--cloud-delay, 0s) infinite;
+    }
+
+    /* Distinct slow speeds: calm drift across upper sky */
+    .cloud-1 { --cloud-top: 2%;  --cloud-w: 320px; --cloud-opacity: 0.90; --cloud-duration: 58s;  --cloud-delay: -12s; }
+    .cloud-2 { --cloud-top: 14%; --cloud-w: 230px; --cloud-opacity: 0.72; --cloud-duration: 86s;  --cloud-delay: -38s; }
+    .cloud-3 { --cloud-top: 6%;  --cloud-w: 360px; --cloud-opacity: 0.68; --cloud-duration: 118s; --cloud-delay: -62s; }
+    .cloud-4 { --cloud-top: 22%; --cloud-w: 260px; --cloud-opacity: 0.60; --cloud-duration: 156s; --cloud-delay: -24s; }
+    .cloud-5 { --cloud-top: 10%; --cloud-w: 390px; --cloud-opacity: 0.52; --cloud-duration: 200s; --cloud-delay: -108s; }
+
+    /* Flat white birds flying across the upper sky */
+    .sky-birds {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 46vh;
+      z-index: 1;
+      overflow: hidden;
+      pointer-events: none;
+      transform: translate3d(calc(var(--mx) * 26px), calc(var(--my) * 10px), 0);
+      transition: transform 0.22s ease-out;
+      will-change: transform;
     }
 
     .bird {
       position: absolute;
       left: -120px;
       top: var(--bird-top, 20%);
-      width: var(--bird-size, 42px);
+      width: var(--bird-size, 36px);
       height: auto;
-      opacity: var(--bird-opacity, 0.72);
-      filter: drop-shadow(0 3px 6px rgba(84, 68, 53, 0.08));
+      opacity: var(--bird-opacity, 0.82);
       will-change: transform;
-      animation: bird-glide var(--bird-duration, 26s) linear var(--bird-delay, 0s) infinite;
+      animation: bird-glide var(--bird-duration, 18s) linear var(--bird-delay, 0s) infinite;
     }
 
     .bird svg {
@@ -127,31 +173,146 @@
       width: 100%;
       height: auto;
       overflow: visible;
-      animation: bird-bob var(--bird-bob, 4.2s) ease-in-out var(--bird-delay, 0s) infinite;
+      animation: bird-bob var(--bird-bob, 3.2s) ease-in-out var(--bird-delay, 0s) infinite;
     }
 
     .bird .wing-left {
       transform-origin: 24px 16px;
-      animation: flap-left var(--bird-flap, 0.95s) ease-in-out var(--bird-flap-delay, 0s) infinite;
+      animation: flap-left var(--bird-flap, 0.7s) ease-in-out var(--bird-flap-delay, 0s) infinite;
     }
 
     .bird .wing-right {
       transform-origin: 24px 16px;
-      animation: flap-right var(--bird-flap, 0.95s) ease-in-out var(--bird-flap-delay, 0s) infinite;
+      animation: flap-right var(--bird-flap, 0.7s) ease-in-out var(--bird-flap-delay, 0s) infinite;
     }
 
-    .bird-1 { --bird-top: 14%; --bird-size: 46px; --bird-opacity: 0.82; --bird-duration: 24s; --bird-delay: -3s;  --bird-bob: 4.4s; --bird-flap: 0.92s; --bird-flap-delay: -0.2s; }
-    .bird-2 { --bird-top: 22%; --bird-size: 32px; --bird-opacity: 0.62; --bird-duration: 29s; --bird-delay: -11s; --bird-bob: 5.1s; --bird-flap: 1.08s; --bird-flap-delay: -0.5s; }
-    .bird-3 { --bird-top: 11%; --bird-size: 26px; --bird-opacity: 0.48; --bird-duration: 34s; --bird-delay: -19s; --bird-bob: 5.8s; --bird-flap: 1.18s; --bird-flap-delay: -0.1s; }
-    .bird-4 { --bird-top: 34%; --bird-size: 38px; --bird-opacity: 0.66; --bird-duration: 27s; --bird-delay: -15s; --bird-bob: 4.7s; --bird-flap: 0.98s; --bird-flap-delay: -0.35s; }
-    .bird-5 { --bird-top: 28%; --bird-size: 22px; --bird-opacity: 0.42; --bird-duration: 38s; --bird-delay: -6s;  --bird-bob: 6.2s; --bird-flap: 1.24s; --bird-flap-delay: -0.6s; }
+    .bird-1 { --bird-top: 15%; --bird-size: 46px; --bird-opacity: 0.92; --bird-duration: 14s;   --bird-delay: -1.5s;  --bird-bob: 2.8s; --bird-flap: 0.58s; --bird-flap-delay: -0.10s; }
+    .bird-2 { --bird-top: 28%; --bird-size: 34px; --bird-opacity: 0.78; --bird-duration: 17.5s; --bird-delay: -5.2s;  --bird-bob: 3.2s; --bird-flap: 0.68s; --bird-flap-delay: -0.35s; }
+    .bird-3 { --bird-top: 10%; --bird-size: 27px; --bird-opacity: 0.68; --bird-duration: 21s;   --bird-delay: -9.0s;  --bird-bob: 3.7s; --bird-flap: 0.76s; --bird-flap-delay: -0.20s; }
+    .bird-4 { --bird-top: 39%; --bird-size: 30px; --bird-opacity: 0.70; --bird-duration: 16s;   --bird-delay: -12.4s; --bird-bob: 3.0s; --bird-flap: 0.64s; --bird-flap-delay: -0.42s; }
+    .bird-5 { --bird-top: 21%; --bird-size: 24px; --bird-opacity: 0.58; --bird-duration: 23s;   --bird-delay: -3.8s;  --bird-bob: 4.0s; --bird-flap: 0.80s; --bird-flap-delay: -0.15s; }
+    .bird-6 { --bird-top: 47%; --bird-size: 38px; --bird-opacity: 0.82; --bird-duration: 15.2s; --bird-delay: -7.8s;  --bird-bob: 2.9s; --bird-flap: 0.60s; --bird-flap-delay: -0.28s; }
+    .bird-7 { --bird-top: 6%;  --bird-size: 22px; --bird-opacity: 0.54; --bird-duration: 25s;   --bird-delay: -16.5s; --bird-bob: 4.2s; --bird-flap: 0.84s; --bird-flap-delay: -0.05s; }
+    .bird-8 { --bird-top: 33%; --bird-size: 40px; --bird-opacity: 0.84; --bird-duration: 18.5s; --bird-delay: -14.2s; --bird-bob: 3.4s; --bird-flap: 0.66s; --bird-flap-delay: -0.32s; }
+
+    /* Continuous flat Calvary silhouette landscape — anchored at bottom:0 with bleed to prevent any gap */
+    .calvary-scene {
+      position: fixed;
+      left: -4vw;
+      right: -4vw;
+      bottom: 0;
+      height: 80vh;
+      min-height: 400px;
+      max-height: 780px;
+      z-index: 1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .calvary-scene svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      overflow: visible;
+    }
+
+    .scene-layer {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      bottom: -80px;
+      transition: transform 0.28s ease-out;
+      will-change: transform;
+    }
+
+    /* Full-viewport rotating sun & slender blue rays behind everything */
+    .sky-sun {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+      opacity: 0.62;
+      filter: blur(8px);
+      mix-blend-mode: overlay;
+      transform: translate3d(calc(var(--mx) * -5px), calc(var(--my) * -3px), 0);
+      transition: transform 0.28s ease-out;
+      will-change: transform;
+    }
+
+    .sky-sun svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .sun-rays-spin {
+      transform-origin: 1200px 920px;
+      animation: sun-spin 110s linear infinite;
+      will-change: transform;
+    }
+
+    .scene-mtn-far {
+      opacity: 0.5;
+      filter: blur(11px);
+      transform: translate3d(calc(var(--mx) * -6px), calc(var(--my) * -3px), 0);
+    }
+    .scene-mtn-far .float-inner {
+      animation: hill-float 11s ease-in-out infinite;
+      transform-origin: 50% 100%;
+    }
+
+    .scene-mtn-mid {
+      opacity: 0.5;
+      filter: blur(6.5px);
+      transform: translate3d(calc(var(--mx) * -12px), calc(var(--my) * -4px), 0);
+    }
+    .scene-mtn-mid .float-inner {
+      animation: hill-float 9.5s ease-in-out -2.2s infinite;
+      transform-origin: 50% 100%;
+    }
+
+    .scene-mtn-near {
+      opacity: 0.5;
+      filter: blur(3px);
+      transform: translate3d(calc(var(--mx) * 10px), calc(var(--my) * -5px), 0);
+    }
+    .scene-mtn-near .float-inner {
+      animation: hill-float 8.2s ease-in-out -4.1s infinite;
+      transform-origin: 50% 100%;
+    }
+
+    .scene-mtn-front {
+      opacity: 1;
+      filter: none;
+      transform: translate3d(calc(var(--mx) * 18px), calc(var(--my) * -6px), 0);
+    }
+    .scene-mtn-front .float-inner {
+      animation: cross-float 7.4s ease-in-out -1.4s infinite;
+      transform-origin: 50% 98%;
+    }
+
+    @keyframes sun-spin {
+      0%   { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    @keyframes cloud-drift {
+      0%   { transform: translate3d(0, 0, 0); }
+      100% { transform: translate3d(calc(120vw + 520px), 0, 0); }
+    }
 
     @keyframes bird-glide {
       0%   { transform: translate3d(0, 0, 0); }
       25%  { transform: translate3d(calc(28vw + 40px), -14px, 0); }
-      50%  { transform: translate3d(calc(56vw + 80px), 8px, 0); }
-      75%  { transform: translate3d(calc(84vw + 120px), -10px, 0); }
-      100% { transform: translate3d(calc(112vw + 180px), 4px, 0); }
+      50%  { transform: translate3d(calc(56vw + 80px), 7px, 0); }
+      75%  { transform: translate3d(calc(84vw + 120px), -11px, 0); }
+      100% { transform: translate3d(calc(114vw + 200px), 3px, 0); }
     }
 
     @keyframes bird-bob {
@@ -160,15 +321,31 @@
     }
 
     @keyframes flap-left {
-      0%, 100% { transform: rotate(-18deg) scaleY(0.95); }
-      45%      { transform: rotate(22deg) scaleY(0.72); }
+      0%, 100% { transform: rotate(-19deg) scaleY(0.95); }
+      45%      { transform: rotate(23deg) scaleY(0.70); }
       70%      { transform: rotate(-6deg) scaleY(1); }
     }
 
     @keyframes flap-right {
-      0%, 100% { transform: rotate(18deg) scaleY(0.95); }
-      45%      { transform: rotate(-22deg) scaleY(0.72); }
+      0%, 100% { transform: rotate(19deg) scaleY(0.95); }
+      45%      { transform: rotate(-23deg) scaleY(0.70); }
       70%      { transform: rotate(6deg) scaleY(1); }
+    }
+
+    @keyframes hill-float {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50%      { transform: translateY(-6px) rotate(0.16deg); }
+    }
+
+    @keyframes cross-float {
+      0%, 100% { transform: translateY(0px) rotate(-0.3deg); }
+      33%      { transform: translateY(-8px) rotate(0.24deg); }
+      66%      { transform: translateY(-3px) rotate(-0.14deg); }
+    }
+
+    @keyframes sway-gentle {
+      0%, 100% { transform: rotate(-1.4deg) translateY(0px); }
+      50%      { transform: rotate(1.6deg) translateY(-3px); }
     }
 
     /* Main split hero filling remaining viewport */
@@ -356,6 +533,69 @@
         opacity 0.45s ease;
     }
 
+    /* Gentle boat-on-the-sea buoyancy loop (wraps each phone so hover transforms never clash) */
+    .phone-float {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform-style: preserve-3d;
+      pointer-events: none;
+      will-change: transform;
+    }
+
+    .phone-float-primary {
+      z-index: 3;
+      animation: float-sea-center 5.4s ease-in-out infinite;
+    }
+
+    .phone-float-left {
+      z-index: 1;
+      animation: float-sea-left 6.2s ease-in-out -1.4s infinite;
+    }
+
+    .phone-float-right {
+      z-index: 1;
+      animation: float-sea-right 5.9s ease-in-out -2.8s infinite;
+    }
+
+    .phone-stack:hover .phone-float-right,
+    .phone-stack.hover-right .phone-float-right {
+      z-index: 2;
+    }
+
+    .phone-stack:hover .phone-float-left,
+    .phone-stack.hover-left .phone-float-left {
+      z-index: 2;
+    }
+
+    .phone-stack.hover-right .phone-float-left {
+      z-index: 1;
+    }
+
+    .phone-stack.hover-left .phone-float-right {
+      z-index: 1;
+    }
+
+    @keyframes float-sea-center {
+      0%, 100% { transform: translateY(0px) rotateZ(0deg); }
+      32%      { transform: translateY(-9px) rotateZ(0.85deg); }
+      68%      { transform: translateY(6px) rotateZ(-0.75deg); }
+    }
+
+    @keyframes float-sea-left {
+      0%, 100% { transform: translateY(2px) rotateZ(-0.4deg); }
+      38%      { transform: translateY(-8px) rotateZ(1.2deg); }
+      72%      { transform: translateY(7px) rotateZ(-1.05deg); }
+    }
+
+    @keyframes float-sea-right {
+      0%, 100% { transform: translateY(-1px) rotateZ(0.4deg); }
+      35%      { transform: translateY(7px) rotateZ(-1.15deg); }
+      70%      { transform: translateY(-8px) rotateZ(1.1deg); }
+    }
+
     .phone-primary {
       z-index: 3;
       height: 100%;
@@ -437,14 +677,21 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .bird, .bird svg, .bird .wing-left, .bird .wing-right {
+      .bird, .bird svg, .bird .wing-left, .bird .wing-right, .cloud, .phone-float,
+      .scene-mtn-far .float-inner, .scene-mtn-mid .float-inner,
+      .scene-mtn-near .float-inner, .scene-mtn-front .float-inner, .sun-rays-spin {
         animation: none !important;
       }
-      .sky-birds {
-        display: none;
+      .sky-birds, .sky-clouds, .sky-sun, .calvary-scene, .hero-copy {
+        transform: none !important;
       }
-      .phone {
-        transition: none;
+      .phone,
+      .phone-float,
+      .lang-switch,
+      .play-button,
+      .legal-nav-btn,
+      .legal-doc-tab {
+        transition: none !important;
       }
     }
 
@@ -664,7 +911,7 @@
       min-height: 0;
       position: relative;
       overflow: auto;
-      background: var(--linen);
+      background: linear-gradient(180deg, #FFF9F2 0%, #F9EFEA 34%, #F2E2E8 66%, #E8D2DF 100%);
     }
 
     .legal-state {
@@ -873,6 +1120,39 @@
         transform: translateX(34%) translateY(3%) rotate(5deg);
       }
 
+      /* Lift mountains, cross & sun upward on mobile so the silhouette is clearly visible above the footer */
+      .calvary-scene {
+        bottom: 0;
+        height: 92dvh;
+        max-height: none;
+      }
+
+      .calvary-scene::after {
+        content: '';
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 9dvh;
+        background: #281D2B;
+        pointer-events: none;
+        z-index: 2;
+      }
+
+      .calvary-scene .scene-layer {
+        top: -7dvh;
+        bottom: 7dvh;
+      }
+
+      .sky-sun svg {
+        top: -7dvh;
+        height: calc(100% + 7dvh);
+      }
+
+      .scene-mtn-front .cross-wrap {
+        opacity: 0.4;
+      }
+
       .footer-inner {
         padding: 10px 14px;
         grid-template-columns: 1fr;
@@ -911,33 +1191,122 @@
   </style>
 </head>
 <body>
-  <div class="sky-birds" aria-hidden="true">
-    <div class="bird bird-1"><svg viewBox="0 0 48 28" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path class="wing-left" d="M24 16C18 11 11 9 2 12C9 14 16 17 24 18Z" fill="#FFFDF9"/>
-        <path class="wing-right" d="M24 16C30 11 37 9 46 12C39 14 32 17 24 18Z" fill="#FFFDF9"/>
-        <ellipse cx="24" cy="17" rx="3.2" ry="1.4" fill="#FFFDF9"/>
-      </svg></div>
-    <div class="bird bird-2"><svg viewBox="0 0 48 28" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path class="wing-left" d="M24 16C18 11 11 9 2 12C9 14 16 17 24 18Z" fill="#FFFDF9"/>
-        <path class="wing-right" d="M24 16C30 11 37 9 46 12C39 14 32 17 24 18Z" fill="#FFFDF9"/>
-        <ellipse cx="24" cy="17" rx="3.2" ry="1.4" fill="#FFFDF9"/>
-      </svg></div>
-    <div class="bird bird-3"><svg viewBox="0 0 48 28" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path class="wing-left" d="M24 16C18 11 11 9 2 12C9 14 16 17 24 18Z" fill="#FFFDF9"/>
-        <path class="wing-right" d="M24 16C30 11 37 9 46 12C39 14 32 17 24 18Z" fill="#FFFDF9"/>
-        <ellipse cx="24" cy="17" rx="3.2" ry="1.4" fill="#FFFDF9"/>
-      </svg></div>
-    <div class="bird bird-4"><svg viewBox="0 0 48 28" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path class="wing-left" d="M24 16C18 11 11 9 2 12C9 14 16 17 24 18Z" fill="#FFFDF9"/>
-        <path class="wing-right" d="M24 16C30 11 37 9 46 12C39 14 32 17 24 18Z" fill="#FFFDF9"/>
-        <ellipse cx="24" cy="17" rx="3.2" ry="1.4" fill="#FFFDF9"/>
-      </svg></div>
-    <div class="bird bird-5"><svg viewBox="0 0 48 28" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path class="wing-left" d="M24 16C18 11 11 9 2 12C9 14 16 17 24 18Z" fill="#FFFDF9"/>
-        <path class="wing-right" d="M24 16C30 11 37 9 46 12C39 14 32 17 24 18Z" fill="#FFFDF9"/>
-        <ellipse cx="24" cy="17" rx="3.2" ry="1.4" fill="#FFFDF9"/>
-      </svg></div>
+  <div class="sky-sun" aria-hidden="true">
+    <svg viewBox="0 0 2400 1700" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="sunLightCore" gradientUnits="userSpaceOnUse" cx="1200" cy="920" r="380">
+          <stop offset="0%" stop-color="#FFFFFF" stop-opacity="1"/>
+          <stop offset="42%" stop-color="#FFFDF8" stop-opacity="0.92"/>
+          <stop offset="72%" stop-color="#EFF6FE" stop-opacity="0.48"/>
+          <stop offset="100%" stop-color="#DCEBFB" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="rayLightMain" gradientUnits="userSpaceOnUse" cx="1200" cy="920" r="1380">
+          <stop offset="0%" stop-color="#FFFFFF" stop-opacity="1"/>
+          <stop offset="20%" stop-color="#F6FAFF" stop-opacity="0.88"/>
+          <stop offset="52%" stop-color="#CBE2F7" stop-opacity="0.44"/>
+          <stop offset="82%" stop-color="#A7CCF0" stop-opacity="0.12"/>
+          <stop offset="100%" stop-color="#A7CCF0" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="rayLightSoft" gradientUnits="userSpaceOnUse" cx="1200" cy="920" r="1200">
+          <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.95"/>
+          <stop offset="24%" stop-color="#EEF6FE" stop-opacity="0.72"/>
+          <stop offset="58%" stop-color="#C6E0F7" stop-opacity="0.28"/>
+          <stop offset="85%" stop-color="#A7CCF0" stop-opacity="0.06"/>
+          <stop offset="100%" stop-color="#A7CCF0" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <g class="sun-rays-spin">
+        <polygon points="1320.0,917.3 4398.4,817.6 4398.4,1022.4 1320.0,922.7" fill="url(#rayLightMain)" opacity="0.78"/>
+        <polygon points="1316.3,949.6 4305.4,1692.5 4275.6,1803.7 1315.5,952.5" fill="url(#rayLightSoft)" opacity="0.52"/>
+        <polygon points="1305.2,977.7 4021.1,2430.5 3918.7,2607.8 1302.6,982.3" fill="url(#rayLightMain)" opacity="0.78"/>
+        <polygon points="1285.9,1003.8 3503.1,3141.6 3421.6,3223.1 1283.8,1005.9" fill="url(#rayLightSoft)" opacity="0.52"/>
+        <polygon points="1262.3,1022.6 2887.8,3638.7 2710.5,3741.1 1257.7,1025.2" fill="url(#rayLightMain)" opacity="0.78"/>
+        <polygon points="1232.5,1035.5 2083.7,3995.6 1972.5,4025.4 1229.6,1036.3" fill="url(#rayLightSoft)" opacity="0.52"/>
+        <polygon points="1202.7,1040.0 1302.4,4118.4 1097.6,4118.4 1197.3,1040.0" fill="url(#rayLightMain)" opacity="0.78"/>
+        <polygon points="1170.4,1036.3 427.5,4025.4 316.3,3995.6 1167.5,1035.5" fill="url(#rayLightSoft)" opacity="0.52"/>
+        <polygon points="1142.3,1025.2 -310.5,3741.1 -487.8,3638.7 1137.7,1022.6" fill="url(#rayLightMain)" opacity="0.78"/>
+        <polygon points="1116.2,1005.9 -1021.6,3223.1 -1103.1,3141.6 1114.1,1003.8" fill="url(#rayLightSoft)" opacity="0.52"/>
+        <polygon points="1097.4,982.3 -1518.7,2607.8 -1621.1,2430.5 1094.8,977.7" fill="url(#rayLightMain)" opacity="0.78"/>
+        <polygon points="1084.5,952.5 -1875.6,1803.7 -1905.4,1692.5 1083.7,949.6" fill="url(#rayLightSoft)" opacity="0.52"/>
+        <polygon points="1080.0,922.7 -1998.4,1022.4 -1998.4,817.6 1080.0,917.3" fill="url(#rayLightMain)" opacity="0.78"/>
+        <polygon points="1083.7,890.4 -1905.4,147.5 -1875.6,36.3 1084.5,887.5" fill="url(#rayLightSoft)" opacity="0.52"/>
+        <polygon points="1094.8,862.3 -1621.1,-590.5 -1518.7,-767.8 1097.4,857.7" fill="url(#rayLightMain)" opacity="0.78"/>
+        <polygon points="1114.1,836.2 -1103.1,-1301.6 -1021.6,-1383.1 1116.2,834.1" fill="url(#rayLightSoft)" opacity="0.52"/>
+        <polygon points="1137.7,817.4 -487.8,-1798.7 -310.5,-1901.1 1142.3,814.8" fill="url(#rayLightMain)" opacity="0.78"/>
+        <polygon points="1167.5,804.5 316.3,-2155.6 427.5,-2185.4 1170.4,803.7" fill="url(#rayLightSoft)" opacity="0.52"/>
+        <polygon points="1197.3,800.0 1097.6,-2278.4 1302.4,-2278.4 1202.7,800.0" fill="url(#rayLightMain)" opacity="0.78"/>
+        <polygon points="1229.6,803.7 1972.5,-2185.4 2083.7,-2155.6 1232.5,804.5" fill="url(#rayLightSoft)" opacity="0.52"/>
+        <polygon points="1257.7,814.8 2710.5,-1901.1 2887.8,-1798.7 1262.3,817.4" fill="url(#rayLightMain)" opacity="0.78"/>
+        <polygon points="1283.8,834.1 3421.6,-1383.1 3503.1,-1301.6 1285.9,836.2" fill="url(#rayLightSoft)" opacity="0.52"/>
+        <polygon points="1302.6,857.7 3918.7,-767.8 4021.1,-590.5 1305.2,862.3" fill="url(#rayLightMain)" opacity="0.78"/>
+        <polygon points="1315.5,887.5 4275.6,36.3 4305.4,147.5 1316.3,890.4" fill="url(#rayLightSoft)" opacity="0.52"/>
+      </g>
+      <circle cx="1200" cy="920" r="380" fill="url(#sunLightCore)"/>
+      <circle cx="1200" cy="920" r="195" fill="#FFFFFF" opacity="0.94"/>
+    </svg>
   </div>
+  <div class="sky-clouds" aria-hidden="true">
+    <div class="cloud cloud-1"><svg viewBox="0 0 300 90" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M46 72H252C272 72 288 59 288 43C288 28 274 16 256 15C248 5 233 0 218 3C208 5 200 11 194 19C185 11 172 6 158 7C142 9 128 19 122 32C114 28 106 26 96 27C80 29 67 39 63 50C59 50 56 49 52 49C32 49 16 55 16 62C16 68 30 72 46 72Z" fill="#FFFFFF"/></svg></div>
+    <div class="cloud cloud-2"><svg viewBox="0 0 320 86" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M40 70H276C296 70 310 58 310 44C310 31 296 20 278 19C270 9 252 4 236 8C224 11 216 18 211 25C201 14 184 9 167 14C154 18 145 27 141 38C131 31 116 28 102 32C86 36 75 45 71 55C66 54 61 53 56 53C32 53 14 58 14 63C14 67 26 70 40 70Z" fill="#FFFFFF"/></svg></div>
+    <div class="cloud cloud-3"><svg viewBox="0 0 300 90" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M46 72H252C272 72 288 59 288 43C288 28 274 16 256 15C248 5 233 0 218 3C208 5 200 11 194 19C185 11 172 6 158 7C142 9 128 19 122 32C114 28 106 26 96 27C80 29 67 39 63 50C59 50 56 49 52 49C32 49 16 55 16 62C16 68 30 72 46 72Z" fill="#FFFFFF"/></svg></div>
+    <div class="cloud cloud-4"><svg viewBox="0 0 320 86" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M40 70H276C296 70 310 58 310 44C310 31 296 20 278 19C270 9 252 4 236 8C224 11 216 18 211 25C201 14 184 9 167 14C154 18 145 27 141 38C131 31 116 28 102 32C86 36 75 45 71 55C66 54 61 53 56 53C32 53 14 58 14 63C14 67 26 70 40 70Z" fill="#FFFFFF"/></svg></div>
+    <div class="cloud cloud-5"><svg viewBox="0 0 300 90" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M46 72H252C272 72 288 59 288 43C288 28 274 16 256 15C248 5 233 0 218 3C208 5 200 11 194 19C185 11 172 6 158 7C142 9 128 19 122 32C114 28 106 26 96 27C80 29 67 39 63 50C59 50 56 49 52 49C32 49 16 55 16 62C16 68 30 72 46 72Z" fill="#FFFFFF"/></svg></div>
+  </div>
+  <div class="sky-birds" aria-hidden="true">
+    <div class="bird bird-1"><svg viewBox="0 0 48 28" fill="none" xmlns="http://www.w3.org/2000/svg"><path class="wing-left" d="M24 16C18 11 11 9 2 12C9 14 16 17 24 18Z" fill="#FFFFFF"/><path class="wing-right" d="M24 16C30 11 37 9 46 12C39 14 32 17 24 18Z" fill="#FFFFFF"/><ellipse cx="24" cy="17" rx="3.2" ry="1.4" fill="#FFFFFF"/></svg></div>
+    <div class="bird bird-2"><svg viewBox="0 0 48 28" fill="none" xmlns="http://www.w3.org/2000/svg"><path class="wing-left" d="M24 16C18 11 11 9 2 12C9 14 16 17 24 18Z" fill="#FFFFFF"/><path class="wing-right" d="M24 16C30 11 37 9 46 12C39 14 32 17 24 18Z" fill="#FFFFFF"/><ellipse cx="24" cy="17" rx="3.2" ry="1.4" fill="#FFFFFF"/></svg></div>
+    <div class="bird bird-3"><svg viewBox="0 0 48 28" fill="none" xmlns="http://www.w3.org/2000/svg"><path class="wing-left" d="M24 16C18 11 11 9 2 12C9 14 16 17 24 18Z" fill="#FFFFFF"/><path class="wing-right" d="M24 16C30 11 37 9 46 12C39 14 32 17 24 18Z" fill="#FFFFFF"/><ellipse cx="24" cy="17" rx="3.2" ry="1.4" fill="#FFFFFF"/></svg></div>
+    <div class="bird bird-4"><svg viewBox="0 0 48 28" fill="none" xmlns="http://www.w3.org/2000/svg"><path class="wing-left" d="M24 16C18 11 11 9 2 12C9 14 16 17 24 18Z" fill="#FFFFFF"/><path class="wing-right" d="M24 16C30 11 37 9 46 12C39 14 32 17 24 18Z" fill="#FFFFFF"/><ellipse cx="24" cy="17" rx="3.2" ry="1.4" fill="#FFFFFF"/></svg></div>
+    <div class="bird bird-5"><svg viewBox="0 0 48 28" fill="none" xmlns="http://www.w3.org/2000/svg"><path class="wing-left" d="M24 16C18 11 11 9 2 12C9 14 16 17 24 18Z" fill="#FFFFFF"/><path class="wing-right" d="M24 16C30 11 37 9 46 12C39 14 32 17 24 18Z" fill="#FFFFFF"/><ellipse cx="24" cy="17" rx="3.2" ry="1.4" fill="#FFFFFF"/></svg></div>
+    <div class="bird bird-6"><svg viewBox="0 0 48 28" fill="none" xmlns="http://www.w3.org/2000/svg"><path class="wing-left" d="M24 16C18 11 11 9 2 12C9 14 16 17 24 18Z" fill="#FFFFFF"/><path class="wing-right" d="M24 16C30 11 37 9 46 12C39 14 32 17 24 18Z" fill="#FFFFFF"/><ellipse cx="24" cy="17" rx="3.2" ry="1.4" fill="#FFFFFF"/></svg></div>
+    <div class="bird bird-7"><svg viewBox="0 0 48 28" fill="none" xmlns="http://www.w3.org/2000/svg"><path class="wing-left" d="M24 16C18 11 11 9 2 12C9 14 16 17 24 18Z" fill="#FFFFFF"/><path class="wing-right" d="M24 16C30 11 37 9 46 12C39 14 32 17 24 18Z" fill="#FFFFFF"/><ellipse cx="24" cy="17" rx="3.2" ry="1.4" fill="#FFFFFF"/></svg></div>
+    <div class="bird bird-8"><svg viewBox="0 0 48 28" fill="none" xmlns="http://www.w3.org/2000/svg"><path class="wing-left" d="M24 16C18 11 11 9 2 12C9 14 16 17 24 18Z" fill="#FFFFFF"/><path class="wing-right" d="M24 16C30 11 37 9 46 12C39 14 32 17 24 18Z" fill="#FFFFFF"/><ellipse cx="24" cy="17" rx="3.2" ry="1.4" fill="#FFFFFF"/></svg></div>
+  </div>
+
+  <!-- Flat Calvary landscape (centered cross, lighter readable palette, rotating sun behind mountains, zero bottom gap) -->
+  <div class="calvary-scene" aria-hidden="true">
+    <!-- Far mountain ridge (with solid bottom bleed rect so animation never shows a gap) -->
+    <div class="scene-layer scene-mtn-far">
+      <svg class="float-inner" viewBox="0 0 2400 1700" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
+        <path fill="#E9D7E2" d="M2400,1700V644.505c-3.332,1.564-6.662,3.132-9.991,4.697 c-24.217,11.381-49.044,21.079-77.671,21.77c-0.348,0.008-0.724,0.064-1.042-0.02c-33.153-8.655-51.775,7.911-68.892,26.85 c-2.696,2.983-5.737,4.004-10.117,4.083c-23.766,0.429-46.523-4.979-69.711-7.868c-11.277-1.405-21.462,0.903-30.691,6.122 c-14,7.916-28.836,13.968-45.432,17.742c-19.075,4.338-31.397,17.141-44.914,27.913c-20.815,16.588-43.333,29.643-73.269,32.702 c-15.745,1.609-27.634,10.324-39.151,18.754c-7.888,5.774-16.682,10.007-26.856,12.785 c-16.085,4.392-24.844,16.099-35.651,25.681c-5.086,4.509-10.116,9.06-15.142,13.613c-11.14,10.093-24.424,15.339-41.43,12.784 c-4.841-0.727-10.01-0.542-14.322,1.449c-23.891,11.034-49.499,10.833-74.72,5.883c-74.378-14.597-144.262,21.639-172.074,73.742 c-3.068,5.747-6.782,11.26-10.081,16.926c-3.093,5.313-8.11,6.597-14.204,4.137c-9.352-3.775-18.598-7.764-27.624-12.037 c-7.963-3.769-15.301-4.418-22.452,1.063c-3.208,2.459-7.091,2.535-10.744,1.141c-9.822-3.747-18.133-1.504-26.165,3.589 c-17.639,11.184-35.446,22.188-53.136,33.317c-14.292,8.992-28.916,13.438-47.447,7.596c-16.495-5.2-32.157,0.647-46.829,7.09 c-13.043,5.728-25.905,11.734-38.838,17.629c-15.149,6.905-30.162,7.406-45.713,0.415c-12.317-5.537-24.665-11.77-39.284-11.926 c-8.982-0.096-17.971,1.442-26.984,1.842c-38.015,1.688-75.747-3.469-113.706-3.309c-3.846,0.016-4.477-2.226-4.629-4.645 c-1.493-23.633-14.279-41.224-38.623-54.624c-18.923-10.416-37.528-21.823-50.603-37.969c-2.723-3.363-7.622-5.943-12.164-7.85 c-40.967-17.194-82.223-33.927-123.066-51.314c-14.187-6.039-29.663-5.641-44.514-8.326c-5.21-0.942-11.043-1.821-15.128-4.331 c-27.817-17.092-60.583-23.05-93.456-29.045c-23.471-4.28-43.95-11.24-58.865-29.097c-10.669-12.773-26.347-22.541-33.783-37.822 c-4.335-8.909-16.475-8.433-26.421-9.365c-9.385-0.88-18.341-4.241-27.241-5.071c-29.939-2.793-56.278-14.647-84.863-20.56 c-3.227-0.668-6.913-0.691-9.611,1.05c-15.655,10.104-32.129,3.974-45.396-1.596c-13.044-5.476-26.399-11.227-39.021-17.779 c-13.406-6.959-24.427-15.158-32.874-26.276c-13.448-17.701-33.784-17.44-47.968,0.226c-2.836,3.532-4.045,3.824-6.94,0.071 c-4.786-6.205-9.202-13.384-20.998-10.876c-0.678,0.144-2.16-1.532-2.93-2.534c-3.154-4.104-5.86-8.465-9.317-12.384 c-6.671-7.56-15.375-8.276-23.493-1.828c-3.144,2.497-5.104,2.292-8.251,0.202c-8.712-5.788-16.366-12.363-23.537-19.41 c-9.816-9.646-17.995-9.155-25.368,1.815c-3.927,5.842-5.866,5.929-9.737-0.051c-6.771-10.46-13.804-20.867-22.929-30.137 c-9.404-9.554-17.48-10.521-29.467-3.334c-3.379,2.026-5.858,1.108-8.468-0.363c-12.07-6.808-24.356-8.628-37.532-1.918 c-2.554,1.301-5.602,1.912-8.523,1.717V1700H2400z"/>
+        <rect x="-400" y="1690" width="3200" height="500" fill="#E9D7E2"/>
+      </svg>
+    </div>
+
+    <!-- Mid-far mountain ridge -->
+    <div class="scene-layer scene-mtn-mid">
+      <svg class="float-inner" viewBox="0 0 2400 1700" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
+        <path fill="#D8BECF" d="M2400,1700V923.709c-17.235-0.248-34.494-0.022-51.741-0.029 c-2.647-0.001-5.288-0.095-7.932-0.177c-17.08-0.533-34.104-1.501-51.13-2.438c-11.412-0.628-22.877-0.845-34.247-1.781 c-16.421-1.352-32.707-3.216-49.36-3.63c-8.723-0.217-17.527-0.43-26.277-1.31c-9.476-0.953-19.309-1.235-28.757,0.201 c-8.306,1.262-16.277,1.009-24.587,0.126c-14.118-1.5-28.513-2.177-42.501,0.113c-16.791,2.748-31.5,7.933-43.926,15.621 c-9.957,6.161-19.264,12.693-29.316,18.791c-11.532,6.996-31.602,10.835-47.571,9.345c-21.491-2.005-43.021-3.713-64.663-0.494 c-7.681,1.143-15.401,0.773-23.076-0.321c-14.623-2.084-28.846-5.072-43.432-7.23c-9.249-1.368-17.327-3.859-24.79-7.629 c-12.946-6.541-24.103-4.29-29.543,5.508c-3.477,6.262-6.159,12.682-10.412,18.792c-3.243,4.658-8.306,7.154-16.854,7.446 c-10.272,0.351-18.644,3.058-23.415,9.081c-1.232,1.556-2.657,3.063-4.049,4.575c-3.152,3.425-7.806,5.167-14.29,5.11 c-5.294-0.047-10.606-0.158-15.886,0.038c-12.631,0.471-24.041,3.125-34.414,7.566c-7.353,3.148-11.81,8.072-18.714,11.463 c-13.587,6.673-25.137,14.981-41.426,19.503c-2.388,0.663-4.383,1.811-6.447,2.836c-3.296,1.637-6.718,3.166-10.347,4.526 c-6,2.25-12.013,2.554-18.693,0.958c-10.716-2.561-20.66-1.723-29.534,3.153c-6.971,3.831-13.899,7.693-20.917,11.491 c-3.741,2.025-7.527,3.851-13.241,2.993c-10.518-1.58-20.626-0.736-30.27,2.394c-4.384,1.423-8.575,3.01-12.72,4.668 c-12.415,4.966-23.874,10.793-37.15,14.999c-8.439,2.673-16.698,3.427-25.381,0.995c-12.863-3.602-24.998-2.239-37.126,1.498 c-11.878,3.659-22.672,8.398-34.123,12.474c-8.564,3.049-11.016,3.098-18.506-0.796c-13.254-6.891-27.926-11.699-45.386-13.006 c-4.785-0.358-9.054-1.719-13.109-3.337c-6.828-2.725-12.872-6.087-19.524-8.95c-9.275-3.991-19.304-6.703-30.794-7.139 c-6.23-0.236-12.046-1.303-17.494-3.356c-8.33-3.139-17.286-5.464-27.062-6.296c-10.516-0.894-19.367-3.875-27.382-7.974 c-3.664-1.874-7.253-3.81-11.339-5.339c-8.985-3.361-17.779-3.086-26.229,0.7c-5.279,2.366-10.279,4.95-14.916,7.791 c-4.878,2.988-9.615,6.065-14.671,8.939c-4.011,2.28-6.539,2.253-10.578-0.006c-2.871-1.606-5.531-3.344-8.047-5.172 c-9.598-6.972-18.172-14.419-26.295-22.039c-8.692-8.154-19.142-15.33-30.872-21.783c-9.448-5.197-20.366-9.042-32.915-10.673 c-12.067-1.569-22.896-0.439-31.985,5.457c-7.658,4.968-15.131,10.02-22.164,15.31c-3.355,2.524-6.998,3.221-12.088,2.393 c-18.305-2.976-36.364-6.218-52.59-12.555c-6.592-2.575-14.546-4.163-21.621-1.523c-8.528,3.182-15.188,2.056-22.049-1.391 c-0.949-0.477-2.013-0.881-3.047-1.295c-15.982-6.399-30.531-14.051-46.714-20.268c-13.415-5.154-27.294-9.7-43.605-10.024 c-5.134-0.102-9.592-0.811-13.866-2.613c-6.176-2.602-12.832-2.696-19.58-0.662c-7.101,2.141-12.847,5.413-18.193,8.834 c-4.934,3.157-10.111,4.147-17.069,3.4c-12.238-1.315-23.484,0.813-32.153,6.098c-9.839,5.998-20.67,11.123-31.686,16.203 c-8.965,4.135-18.57,7.019-29.741,7.937c-4.539,0.373-8.956,1.198-13.404,1.902c-18.87,2.986-37.156,7.726-57.389,6.555 c-5.717-0.331-9.513,2.457-12.244,5.415c-2.415,2.615-3.052,5.575-3.511,8.466c-0.771,4.858-5.217,7.624-11.826,9.988 c-17.504,6.262-37.275,9.265-55.158,14.981c-12.105,3.87-25.66,5.434-38.525,8.103c-5.573,1.156-10.826,1.497-16.566,0.822 c-6.438-0.756-13.009-0.616-19.504-0.054c-15.432,1.333-29.597,4.959-43.214,9.401c-23.805,7.765-48.474,12.902-76.033,11.175 c-9.74-0.61-19.28,0.976-28.6,2.767c-9.612,1.847-19.011,4.08-28.371,6.326c-16.75,4.018-33.073,3.706-49.353-0.786 c-22.533-6.218-46.371-7.535-70.524-6.235c-1.417,0.076-2.835,0.13-4.253,0.197V1700H2400z"/>
+        <rect x="-400" y="1690" width="3200" height="500" fill="#D8BECF"/>
+      </svg>
+    </div>
+
+    <!-- Mid-near mountain ridge -->
+    <div class="scene-layer scene-mtn-near">
+      <svg class="float-inner" viewBox="0 0 2400 1700" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
+        <path fill="#C2A1BA" d="M2400,1700v-506.697c-30.419-2.607-60.655-3.359-90.927,1.029 c-13.137,1.904-25.771,0.04-38.243-2.579c-5.55-1.165-11.002-2.539-16.573-3.655c-9.787-1.96-18.397-0.857-24.746,4.872 c-3.529,3.184-8.546,3.262-13.581,3.159c-19.097-0.389-37.891-2.627-56.697-4.576c-33.414-3.462-63.425-13.224-93.251-23.196 c-9.458-3.162-18.617-6.744-28.229-9.673c-16.146-4.918-27.684-2.866-38.017,6.809c-6.432,6.023-12.46,12.279-17.859,18.732 c-2.924,3.494-5.446,3.787-10.544,2.13c-33.398-10.854-65.507-23.042-94.177-38.965c-10.167-5.647-20.672-11.016-32.292-15.314 c-27.836-10.297-56.176-11.144-83.912-0.478c-14.247,5.479-28.024,6.186-43.32,3.176c-29.549-5.815-56.322-15.257-81.23-27.109 c-33.126-15.763-69.155-27.158-108.898-33.268c-8.639-1.328-16.213-0.018-23.269,3.277c-0.65,0.303-1.35,0.58-1.905,0.949 c-17.972,11.964-40.741,18.745-63.24,25.728c-26.195,8.131-48.205,20.336-71.147,31.659c-16.189,7.99-33.294,15.009-50.981,21.43 c-15.238,5.532-31,9.867-48.553,10.779c-30.594,1.59-59.722,7.429-88.6,13.876c-13.538,3.022-26.126,3.628-39.744-1.06 c-17.3-5.955-36.287-4.261-54.452-1.404c-24.476,3.849-48.609,2.318-73.259,0.827c-18.73-1.132-34.578-5.327-50.124-11.598 c-28.43-11.468-58.354-13.944-89.745-5.751c-25.025,6.531-50.239,7.285-76.128,1.926c-21.594-4.47-43.181-3.792-64.644,1.442 c-23.282,5.678-47.063,8.884-72.326,6.779c-18.109-1.509-36.448-0.835-54.348,2.471c-6.164,1.138-12.581,0.981-18.832-0.264 c-15.011-2.99-29.312-1.512-43.069,3.132c-7.553,2.549-15.049,5.173-22.597,7.728c-8.056,2.727-16.219,4.861-25.598,5.022 c-8.529,0.146-16.413,2.569-24.056,5.064c-9.265,3.024-18.51,6.075-27.786,9.084c-9.245,2.999-17.769,2.439-25.747-2.099 c-4.217-2.398-8.837-4.487-13.341-6.655c-11.634-5.599-24.255-6.489-37.697-3.453c-8.818,1.992-17.078,4.786-25.069,7.907 c-11.184,4.369-22.623,8.528-33.195,13.493c-14.839,6.968-30.364,11.173-49.01,11.296c-23.886,0.157-47.039,3.547-69.66,9.156 c-24.286,6.022-49.603,5.527-74.199,0.732c-21.913-4.272-41.875-3.172-61.769,4.534c-14.217,5.507-15.49,4.786-26.565-3.727 c-5.196-3.994-10.294-8.073-15.929-11.78c-3.61-2.375-7.224-4.173-10.919-5.449V1700H2400z"/>
+        <rect x="-400" y="1690" width="3200" height="500" fill="#C2A1BA"/>
+      </svg>
+    </div>
+
+    <!-- Foreground hill & centered Jesus on the cross silhouette (exact footer color #281D2B; cross fades 50% top -> 100% bottom) -->
+    <div class="scene-layer scene-mtn-front">
+      <svg class="float-inner" viewBox="0 0 2400 1700" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="crossFadeGrad" x1="0" y1="0" x2="0" y2="1" gradientUnits="objectBoundingBox">
+            <stop offset="0%" stop-color="#281D2B" stop-opacity="0.35"/>
+            <stop offset="100%" stop-color="#281D2B" stop-opacity="1"/>
+          </linearGradient>
+        </defs>
+        <g class="cross-wrap" transform="translate(-441.93, 95)">
+          <path fill="url(#crossFadeGrad)" d="M1661.371,603.453h237.023c0.072,0,1.023,0.947,1.023,1.019v41.762l-50.157-0.023 c-5.88,1.91-16.514,2.067-21.431,5.147c-4.951,3.102-9.353,8.329-13.655,12.21c-10.175,9.18-24.14,23.643-36.838,28.515 c-2.698,1.035-6.306,1.542-9.061,2.523c-16.338,5.821-32.52,16.193-48.927,23.27c-5.123,2.21-16.702,5.201-19.682,9.605 c-3.522,5.206-7.601,19.444-8.246,25.743c-0.769,7.51-0.021,15.737-0.762,23.009c-1.264,12.419-7.237,24.398-10.027,36.193 c-2.057,8.696,1.273,22.289,4.09,30.911c0.259,0.793,1.811,4.938,2.006,5.133c0.696,0.694,6.515,2.02,8.298,2.943 c3.823,1.98,10.027,7.34,7.617,12.126c-0.903,1.793-4.886,2.794-5.105,3.776c-0.179,0.804,4.894,11.953,4.759,14.239 c0.041,2.566-4.243,2.5-4.773,3.034c-0.303,0.305,1.284,7.057,1.384,8.457c0.601,8.39,0.138,18.814-7.427,23.89 c0.088,11.292-1.954,22.211-5.058,32.991c-3.947,13.704-10.557,27.148-14.326,40.741c-4.645,16.756,1.175,20.849,3.56,35.531 c3.063,18.855-5.661,35.321-11.209,52.6c-0.201,0.626-1.033,1.551-1.033,1.688v432.032h-43.653v-419.809 c-6.1-18.507-15.763-38.034-17.076-57.696c-0.814-12.201,0.808-23.586-2.205-35.831c-2.237-9.09-4.708-18.009-6.821-27.161 c-0.911-3.947-0.581-6.759-5.31-5.648c-5.778,1.357-13.639,5.189-17.314,9.921c-1.069,1.376-4.385,8.077-4.856,8.139 c-4.678,0.618-10.328-8.748-13.257-11.921c-0.708-0.767-2.351-2.648-3.037-3.088c-3.077-1.97-4.34,0.556-3.749-5.699 c1.226-12.977,8.127-27.268,16.654-37.063c9.942-11.421,22.723-17.437,29.141-32.103c1.204-2.751,4.516-11.132,4.662-13.698 c0.163-2.862-0.95-1.202-3.472-2.015c-6.822-2.197,0.722-8.282,0.745-10.216c0.012-1.019-1.181-2.099-1.374-3.414 c-0.503-3.425,1.986-8.176,4.789-10.15c1.949-1.372,4.425-1.461,5.585-3.947c1.46-3.128,3.038-10.914,3.755-14.596 c1.026-5.261,2.383-12.63,1.239-17.846c-0.939-4.28-5.411-10.732-7.329-15.112c-6.8-15.533-7.848-31.759-12.988-47.506 c-2.54-7.782-7.245-19.933-10.917-27.158c-0.34-0.67-1.136-2.224-1.645-2.577c-17.517-7.023-34.373-14.364-51.18-22.923 c-2.331-1.187-4.916-3.228-7.228-4.348c-6.475-3.138-13.778-4.308-20.268-6.984c-18.822-7.763-31.97-28.639-48.081-39.73 c-3.828-2.636-4.782-1.873-8.708-2.875c-3.811-0.972-8.657-2.906-12.42-3.253c-10.885-1.005-24.648-0.09-35.525,0.664 c-1.402,0.097-7.126,0.455-7.126-0.983v-41.422c0-0.072,0.951-1.019,1.023-1.019h232.249V462.89 c0-0.156,2.516-0.664,3.042-0.708c9.35-0.787,21.395-0.009,30.757,0.672c1.308,0.095,2.781,0.149,4.083,0.058 c1.001-0.07,5.772-1.682,5.772,0.317V603.453z M1619.764,670.679v-23.427c0-0.54-1.655-1.281-2.359-1.046 c-45.213,1.01-90.598-1.241-135.792-0.002c-3.119,0.085-6.004,0.847-9.542,0.735c-1.542-0.049-2.971-1.604-3.729,0.649 c11.733,6.397,24.483,11.308,35.939,18.21c4.611,2.778,9.643,7.71,14.064,9.765c6.096,2.833,13.72,4.178,20.253,6.999 c3.716,1.605,7.702,4.362,11.411,5.616c2.507,0.848,11.991,2.497,13.864,1.213c0.886-0.607,0.579-2.598,0.952-3.806 c5.674-18.406,24.337-30.93,43.299-22.669L1619.764,670.679z M1663.417,646.913v49.91c0,0.432,1.098,0.952,1.687,1.035 c4.947,0.696,11.15-2.963,16.033-4.445c12.992-3.944,22.099-3.445,35.166-4.376c10.237-0.73,15.794-6.01,24.863-9.2 c5.045-1.775,10.814-2.263,15.493-4.947c2.424-1.39,4.291-3.708,6.384-5.188c12.09-8.549,26.034-13.936,38.845-21.084 c0.764-0.426,1.879-0.671,2.038-1.704L1663.417,646.913z M1563.153,953.164c2.239-0.652,3.443-2.67,5.108-4.079 c7.296-6.171,13.908-12.91,19.057-21.091c1.417-2.25,3.184-4.863,3.794-7.424c-2.758,2.277-5.402,4.867-7.874,7.451 c-5.956,6.23-13.375,14.517-18.337,21.795C1564.472,950.448,1562.691,952.664,1563.153,953.164z"/>
+        </g>
+        <path fill="#281D2B" d="M2400,1700v-634.707c-14.881,6.404-29.919,12.335-46.305,14.028 c-20.963,2.167-41.495,5.717-61.452,12.351c-7.718,2.566-15.688,6.167-23.768,4.903c-28.565-4.467-49.937,8.093-71.435,24.411 c-39.267,29.807-82.641,52.176-131.785,62.857c-41.584,9.039-82.769,19.685-126.168,15.705 c-31.77-2.913-60.525,6.171-86.489,23.879c-10.353,7.061-21.083,13.139-33.807,14.959c-4.714,0.674-8.871,2.471-12.862,5.011 c-11.95,7.605-24.358,14.74-39.077,14.795c-32.938,0.123-62.419,8.433-86.026,32.174c-1.904,1.915-4.427,4.352-6.808,4.502 c-11.542,0.727-22.1,4.687-32.659,8.609c-9.486,3.523-18.825,3.169-27.648-1.249c-17.797-8.911-35.92-9.359-54.932-4.885 c-15.475,3.642-30.823,8.215-46.951,8.84c-9.792,0.379-19.78,0.151-29.282,2.059c-7.606,1.527-13.801,0.823-20.438-2.832 c-24.878-13.7-51.427-12.628-74.732-0.214c-6.757,3.599-13.521,6.544-20.339,8.904c-4.746-1.428-9.491-2.861-14.229-4.316 c-7.086-2.175-13.997-3.362-20.922-0.477c-8.563,3.567-16.986,2.93-24.926-0.944c-14.323-6.988-29.347-11.015-45.224-12.01 c-15.115-0.948-26.05-9.426-36.606-18.953c-5.847-5.276-11.925-10.426-18.486-14.772c-5.887-3.899-13.316-4.138-18.298,0.789 c-12.037,11.905-30.545,4.059-43.068,14.567c-1.697,1.424-7.416-2.408-11.39-2.915c-13.941-1.778-23.062,6.462-31.325,15.712 c-17.011,19.045-37.595,29.421-63.925,30.427c-25.228,0.964-51.306,1.03-71.782,20.02c-4.569,4.238-10.724,4.453-16.744,2.177 c-2.473-0.935-5.347-1.128-7.537-2.46c-28.305-17.207-52.05-8.113-73.694,12.404c-7.898,7.487-16.078,9.422-26.656,5.333 c-17.1-6.61-34.168-5.451-50.045,4.099c-17.875,10.752-38.279,6.395-57.348,9.922c-55.808,10.322-111.864,8.773-168.42,7.566 c-46.495-0.992-91.443-8.693-137.116-14.01c-69.294-8.069-139.204-10.914-208.801-16.596c-11.243-0.918-22.32-4.673-33.299-7.727 c-42.933-11.943-85.818-24.058-128.656-36.325c-5.004-1.433-10.423-3.275-14.279-6.514c-14.013-11.77-28.795-21.541-44.26-29.54 V1700H2400z"/>
+        <rect x="-400" y="1690" width="3200" height="500" fill="#281D2B"/>
+      </svg>
+    </div>
+  </div>
+
   <div class="lang-switch-wrap">
     <button type="button" class="lang-switch" id="lang-switch-home" aria-label="Switch to English">EN</button>
   </div>
@@ -982,27 +1351,33 @@
 
     <div class="visual-stage" aria-label="App preview">
       <div class="phone-stack">
-        <img
-          class="phone phone-side phone-left"
-          src="./screen-onboarding.png"
-          alt="Omega Prayer language selection screen"
-          width="500"
-          height="1000"
-        />
-        <img
-          class="phone phone-side phone-right"
-          src="./screen-churches.png"
-          alt="Omega Prayer worldwide church directory screen"
-          width="500"
-          height="1000"
-        />
-        <img
-          class="phone phone-primary"
-          src="./screen-prayer.png"
-          alt="Omega Prayer morning prayer reading screen"
-          width="500"
-          height="1000"
-        />
+        <div class="phone-float phone-float-left">
+          <img
+            class="phone phone-side phone-left"
+            src="./screen-onboarding.png"
+            alt="Omega Prayer language selection screen"
+            width="500"
+            height="1000"
+          />
+        </div>
+        <div class="phone-float phone-float-right">
+          <img
+            class="phone phone-side phone-right"
+            src="./screen-churches.png"
+            alt="Omega Prayer worldwide church directory screen"
+            width="500"
+            height="1000"
+          />
+        </div>
+        <div class="phone-float phone-float-primary">
+          <img
+            class="phone phone-primary"
+            src="./screen-prayer.png"
+            alt="Omega Prayer morning prayer reading screen"
+            width="500"
+            height="1000"
+          />
+        </div>
       </div>
     </div>
   </main>
@@ -1415,6 +1790,46 @@
       phoneStack.addEventListener('pointerleave', clearPhoneHover);
       phoneStack.addEventListener('pointercancel', clearPhoneHover);
     }
+
+    // Smooth global mouse parallax for clouds, birds, Calvary hills, cross & hero copy
+    (() => {
+      const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduced) return;
+      const root = document.documentElement;
+      let targetX = 0, targetY = 0, curX = 0, curY = 0;
+      let rafId = null;
+
+      const tick = () => {
+        curX += (targetX - curX) * 0.08;
+        curY += (targetY - curY) * 0.08;
+        root.style.setProperty('--mx', curX.toFixed(4));
+        root.style.setProperty('--my', curY.toFixed(4));
+        if (Math.abs(targetX - curX) > 0.001 || Math.abs(targetY - curY) > 0.001) {
+          rafId = requestAnimationFrame(tick);
+        } else {
+          rafId = null;
+        }
+      };
+
+      const ensureTick = () => {
+        if (!rafId) rafId = requestAnimationFrame(tick);
+      };
+
+      window.addEventListener('pointermove', (e) => {
+        if (e.pointerType !== 'mouse') return;
+        const w = Math.max(window.innerWidth, 1);
+        const h = Math.max(window.innerHeight, 1);
+        targetX = ((e.clientX / w) - 0.5) * 2;
+        targetY = ((e.clientY / h) - 0.5) * 2;
+        ensureTick();
+      }, { passive: true });
+
+      document.addEventListener('pointerleave', () => {
+        targetX = 0;
+        targetY = 0;
+        ensureTick();
+      });
+    })();
 
     if (window.location.hash === '#terms') {
       openLegalModal('terms');
