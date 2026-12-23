@@ -943,9 +943,9 @@
       if (!legalOverlay.hidden) renderLegalDoc();
     }
 
-    async function fetchLegalDocuments() {
-      if (legalDocsCache) return legalDocsCache;
-      const res = await fetch('/public/legal', { cache: 'no-cache' });
+    async function fetchLegalDocuments(force = false) {
+      if (!force && legalDocsCache) return legalDocsCache;
+      const res = await fetch('/public/legal', { cache: 'no-store' });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const data = await res.json();
       legalDocsCache = Array.isArray(data.documents) ? data.documents : [];
@@ -1004,69 +1004,105 @@
 
       if (mime.includes('json') || name.endsWith('.json')) {
         try {
-          const resp = await fetch(doc.file.url, { cache: 'no-cache' });
+          const resp = await fetch(doc.file.url, { cache: 'no-store' });
+          if (resp.status === 404) {
+            showState(t('legalUnavailable'));
+            return;
+          }
           if (!resp.ok) throw new Error();
           const raw = (await resp.text()).replace(/^\uFEFF/, '').trim();
+          if (!raw) {
+            showState(t('legalUnavailable'));
+            return;
+          }
           const parsed = JSON.parse(raw);
           legalBody.innerHTML = '';
           const wrap = document.createElement('article');
           wrap.className = 'legal-json';
 
-          if (parsed.title) {
-            const h = document.createElement('h2');
-            h.className = 'legal-json-title';
-            h.textContent = String(parsed.title);
-            wrap.appendChild(h);
+          const toText = (v) => {
+            if (v == null) return '';
+            if (typeof v === 'string' || typeof v === 'number' || typeof v === 'boolean') return String(v).trim();
+            if (Array.isArray(v)) return v.map(toText).filter(Boolean).join('\n\n');
+            if (typeof v === 'object') return toText(v.text ?? v.content ?? v.body ?? '');
+            return '';
+          };
+
+          if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
+            if (parsed.title) {
+              const h = document.createElement('h2');
+              h.className = 'legal-json-title';
+              h.textContent = toText(parsed.title);
+              wrap.appendChild(h);
+            }
+
+            const subBits = [];
+            if (parsed.subtitle) subBits.push(toText(parsed.subtitle));
+            const eff = parsed.effectiveDate || parsed.lastUpdated || parsed.updatedAt;
+            if (eff) subBits.push(toText(eff));
+            if (subBits.length) {
+              const sub = document.createElement('p');
+              sub.className = 'legal-json-sub';
+              sub.textContent = subBits.join(' · ');
+              wrap.appendChild(sub);
+            }
+
+            const introText = toText(parsed.intro ?? parsed.summary ?? parsed.description);
+            if (introText) {
+              const intro = document.createElement('p');
+              intro.className = 'legal-json-intro';
+              intro.textContent = introText;
+              wrap.appendChild(intro);
+            }
+
+            const sections = Array.isArray(parsed.sections)
+              ? parsed.sections
+              : Array.isArray(parsed.articles)
+                ? parsed.articles
+                : Array.isArray(parsed.clauses)
+                  ? parsed.clauses
+                  : Array.isArray(parsed.items)
+                    ? parsed.items
+                    : [];
+
+            sections.forEach((sec) => {
+              if (!sec || typeof sec !== 'object') return;
+              const block = document.createElement('section');
+              block.className = 'legal-section';
+              const title = toText(sec.title ?? sec.heading ?? sec.name);
+              const content = toText(sec.content ?? sec.body ?? sec.text);
+              const bullets = Array.isArray(sec.bullets) ? sec.bullets : (Array.isArray(sec.items) ? sec.items : (Array.isArray(sec.list) ? sec.list : []));
+              if (title) {
+                const h3 = document.createElement('h3');
+                h3.textContent = title;
+                block.appendChild(h3);
+              }
+              if (content) {
+                const p = document.createElement('p');
+                p.textContent = content;
+                block.appendChild(p);
+              }
+              const cleanBullets = bullets.map(toText).filter(Boolean);
+              if (cleanBullets.length) {
+                const ul = document.createElement('ul');
+                cleanBullets.forEach((b) => {
+                  const li = document.createElement('li');
+                  li.textContent = b;
+                  ul.appendChild(li);
+                });
+                block.appendChild(ul);
+              }
+              if (block.childNodes.length) wrap.appendChild(block);
+            });
           }
 
-          const subBits = [];
-          if (parsed.subtitle) subBits.push(String(parsed.subtitle));
-          const eff = parsed.effectiveDate || parsed.lastUpdated || parsed.updatedAt;
-          if (eff) subBits.push(String(eff));
-          if (subBits.length) {
-            const sub = document.createElement('p');
-            sub.className = 'legal-json-sub';
-            sub.textContent = subBits.join(' · ');
-            wrap.appendChild(sub);
+          if (!wrap.childNodes.length) {
+            const pre = document.createElement('pre');
+            pre.className = 'legal-text';
+            pre.textContent = typeof parsed === 'string' ? parsed : JSON.stringify(parsed, null, 2);
+            legalBody.appendChild(pre);
+            return;
           }
-
-          if (parsed.intro) {
-            const intro = document.createElement('p');
-            intro.className = 'legal-json-intro';
-            intro.textContent = String(parsed.intro);
-            wrap.appendChild(intro);
-          }
-
-          const sections = Array.isArray(parsed.sections) ? parsed.sections : [];
-          sections.forEach((sec) => {
-            if (!sec || typeof sec !== 'object') return;
-            const block = document.createElement('section');
-            block.className = 'legal-section';
-            const title = String(sec.title ?? sec.heading ?? '').trim();
-            const content = String(sec.content ?? sec.body ?? '').trim();
-            const bullets = Array.isArray(sec.bullets) ? sec.bullets : (Array.isArray(sec.items) ? sec.items : []);
-            if (title) {
-              const h3 = document.createElement('h3');
-              h3.textContent = title;
-              block.appendChild(h3);
-            }
-            if (content) {
-              const p = document.createElement('p');
-              p.textContent = content;
-              block.appendChild(p);
-            }
-            const cleanBullets = bullets.map((b) => String(b ?? '').trim()).filter(Boolean);
-            if (cleanBullets.length) {
-              const ul = document.createElement('ul');
-              cleanBullets.forEach((b) => {
-                const li = document.createElement('li');
-                li.textContent = b;
-                ul.appendChild(li);
-              });
-              block.appendChild(ul);
-            }
-            if (block.childNodes.length) wrap.appendChild(block);
-          });
 
           legalBody.appendChild(wrap);
           return;
@@ -1088,7 +1124,7 @@
 
       if (mime.includes('html') || name.endsWith('.html') || name.endsWith('.htm')) {
         try {
-          const resp = await fetch(doc.file.url, { cache: 'no-cache' });
+          const resp = await fetch(doc.file.url, { cache: 'no-store' });
           if (!resp.ok) throw new Error();
           const html = await resp.text();
           legalBody.innerHTML = '';
@@ -1107,7 +1143,7 @@
 
       if (mime.startsWith('text/') || name.endsWith('.txt') || name.endsWith('.md')) {
         try {
-          const resp = await fetch(doc.file.url, { cache: 'no-cache' });
+          const resp = await fetch(doc.file.url, { cache: 'no-store' });
           if (!resp.ok) throw new Error();
           const text = await resp.text();
           legalBody.innerHTML = '';
@@ -1127,6 +1163,7 @@
 
     function openLegalModal(docType = 'privacy') {
       activeDocType = docType;
+      legalDocsCache = null;
       legalOverlay.hidden = false;
       closeLegalBtn.focus();
       renderLegalDoc();

@@ -39,28 +39,49 @@ app.get('/public/config', wrap((req, res) => {
   res.json({ playStoreUrl });
 }));
 
-// Public read-only listing of published legal documents for the landing page
+// Public read-only listing of the latest published legal documents for the landing page
 app.get('/public/legal', wrap((req, res) => {
-  const rows = db.prepare(`SELECT doc_type, lang, published_json FROM legal_documents
-    WHERE status='published' AND published_json IS NOT NULL ORDER BY doc_type, lang`).all();
-  const documents = rows.map((row) => {
-    const p = JSON.parse(row.published_json);
-    const f = p.file || {};
-    return {
-      id: p.id || `${row.doc_type}:${row.lang}`,
+  const rows = db.prepare(`SELECT id, doc_type, lang, version, file_id, published_at, updated_at, published_json
+    FROM legal_documents
+    WHERE status='published'
+    ORDER BY doc_type ASC, lang ASC, version DESC, COALESCE(published_at, updated_at) DESC`).all();
+  const seen = new Set();
+  const documents = [];
+  for (const row of rows) {
+    const key = `${row.doc_type}:${row.lang}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+
+    let p = {};
+    if (row.published_json) {
+      try { p = JSON.parse(row.published_json) || {}; } catch { p = {}; }
+    }
+    let f = p.file && p.file.id ? p.file : null;
+    if (!f && row.file_id) {
+      const dbFile = db.prepare('SELECT id, original_name, mime FROM files WHERE id=?').get(row.file_id);
+      if (dbFile) {
+        f = {
+          id: dbFile.id,
+          name: dbFile.original_name || `${row.doc_type}-${row.lang}`,
+          mime: dbFile.mime || 'application/octet-stream',
+        };
+      }
+    }
+    documents.push({
+      id: p.id || key,
       docType: row.doc_type,
       lang: row.lang,
-      version: p.version || 0,
-      publishedAt: p.publishedAt || null,
-      file: f.id ? {
+      version: p.version || row.version || 0,
+      publishedAt: p.publishedAt || row.published_at || row.updated_at || null,
+      file: f && f.id ? {
         id: f.id,
         url: `/files/${f.id}`,
         mime: f.mime || 'application/octet-stream',
         name: f.originalName || f.name || `${row.doc_type}-${row.lang}`,
       } : null,
-    };
-  });
-  res.set({ 'Cache-Control': 'no-cache' });
+    });
+  }
+  res.set({ 'Cache-Control': 'no-store' });
   res.json({ documents });
 }));
 
