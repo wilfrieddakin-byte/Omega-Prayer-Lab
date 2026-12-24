@@ -93,6 +93,7 @@ const PUBLIC_DIR = path.join(__dirname, '..', 'public');
 app.use(express.static(PUBLIC_DIR, {
   index: false,
   etag: true,
+  maxAge: '7d',
   setHeaders: (res, filePath) => {
     if (filePath.endsWith('index.html') || filePath.endsWith('control.html')) {
       res.setHeader('Cache-Control', 'no-store');
@@ -102,24 +103,24 @@ app.use(express.static(PUBLIC_DIR, {
 // SEO & indexing endpoints (active once src/seo.js is present)
 app.get('/sitemap.xml', wrap((req, res) => {
   if (!seo) return res.status(503).type('text/plain').send('src/seo.js is missing.');
-  res.set({ 'Content-Type': 'application/xml; charset=utf-8', 'Cache-Control': 'no-cache' });
+  res.set({ 'Content-Type': 'application/xml; charset=utf-8', 'Cache-Control': 'public, max-age=3600' });
   res.send(seo.buildSitemapXml(req));
 }));
 app.get('/robots.txt', wrap((req, res) => {
   if (!seo) return res.status(503).type('text/plain').send('src/seo.js is missing.');
-  res.set({ 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-cache' });
+  res.set({ 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'public, max-age=3600' });
   res.send(seo.buildRobotsTxt(req));
 }));
 app.get('/:key([a-zA-Z0-9-]{8,128}).txt', wrap((req, res, next) => {
   if (!seo) return next();
   const cfg = seo.getConfig(req);
   if (!cfg.indexnowKey || req.params.key !== cfg.indexnowKey) return next();
-  res.set({ 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-cache' });
+  res.set({ 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'public, max-age=3600' });
   res.send(cfg.indexnowKey);
 }));
 
 app.get('/', (req, res) => {
-  res.setHeader('Cache-Control', 'no-store');
+  res.setHeader('Cache-Control', 'no-cache');
   const indexPath = path.join(PUBLIC_DIR, 'index.html');
   if (!seo) return res.sendFile(indexPath);
   try {
@@ -130,7 +131,7 @@ app.get('/', (req, res) => {
   }
 });
 app.get(['/control', '/control/'], (req, res) => {
-  res.setHeader('Cache-Control', 'no-store');
+  res.set({ 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow' });
   res.sendFile(path.join(PUBLIC_DIR, 'control.html'));
 });
 

@@ -3,10 +3,30 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Omega Prayer — Daily Guided Prayers for Android</title>
-  <meta name="description" content="A serene daily prayer companion for Android. Morning, afternoon, and evening prayers with audio narration, Bible reader, daily citations, prayer intentions, and a worldwide church directory." />
+  <title>Omega Prayer — Prières quotidiennes guidées, Bible &amp; Églises (Android)</title>
+  <meta name="description" content="Omega Prayer est votre compagnon de prière quotidien sur Android : prières guidées du matin, de l’après-midi et du soir avec audio, Bible, citations bibliques du jour, intentions de prière et annuaire d’églises dans le monde." />
+  <meta name="keywords" content="Omega Prayer, prière quotidienne, prière guidée, prière matin soir, audio prière, Bible, verset du jour, citations bibliques, intentions de prière, églises, application chrétienne Android, daily prayer app, DAKINAW" />
+  <meta name="author" content="DAKINAW" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <meta name="theme-color" content="#281D2B" />
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Omega Prayer" />
+  <meta property="og:title" content="Omega Prayer — Prières quotidiennes guidées, Bible &amp; Églises" />
+  <meta property="og:description" content="Un espace de paix pour prier chaque jour : prières guidées avec narration audio, lecture de la Bible, citations du jour, intentions et églises du monde sur Android." />
+  <meta property="og:url" content="https://omegaprayer.dakinaw.com/" />
+  <meta property="og:locale" content="fr_FR" />
+  <meta property="og:locale:alternate" content="en_US" />
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Omega Prayer — Prières quotidiennes guidées (Android)" />
+  <meta name="twitter:description" content="Prières guidées matin, après-midi et soir avec audio, Bible, citations du jour, intentions de prière et églises dans le monde." />
+
   <link rel="icon" type="image/svg+xml" href="./omega-logo.svg" />
   <link rel="alternate icon" type="image/png" href="./omega-logo.png" />
+  <link rel="apple-touch-icon" href="./omega-logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
@@ -1378,27 +1398,31 @@
           <img
             class="phone phone-side phone-left"
             src="./screen-onboarding.png"
-            alt="Omega Prayer language selection screen"
+            alt="Omega Prayer — Sélection de la langue et accueil"
             width="500"
             height="1000"
+            decoding="async"
           />
         </div>
         <div class="phone-float phone-float-right">
           <img
             class="phone phone-side phone-right"
             src="./screen-churches.png"
-            alt="Omega Prayer worldwide church directory screen"
+            alt="Omega Prayer — Annuaire mondial des églises"
             width="500"
             height="1000"
+            decoding="async"
           />
         </div>
         <div class="phone-float phone-float-primary">
           <img
             class="phone phone-primary"
             src="./screen-prayer.png"
-            alt="Omega Prayer morning prayer reading screen"
+            alt="Omega Prayer — Prière guidée du matin avec audio"
             width="500"
             height="1000"
+            fetchpriority="high"
+            decoding="async"
           />
         </div>
       </div>
@@ -1510,6 +1534,15 @@
     function setLanguage(lang) {
       currentLang = copy[lang] ? lang : 'en';
       document.documentElement.lang = currentLang;
+      document.title = currentLang === 'fr'
+        ? 'Omega Prayer — Prières quotidiennes guidées, Bible & Églises (Android)'
+        : 'Omega Prayer — Daily Guided Prayers, Bible & Churches (Android)';
+      const descMeta = document.querySelector('meta[name="description"]');
+      if (descMeta) {
+        descMeta.setAttribute('content', currentLang === 'fr'
+          ? 'Omega Prayer est votre compagnon de prière quotidien sur Android : prières guidées du matin, de l’après-midi et du soir avec audio, Bible, citations bibliques du jour, intentions de prière et annuaire d’églises dans le monde.'
+          : 'A serene daily prayer companion for Android: guided morning, afternoon, and evening prayers with audio narration, Bible reader, daily citations, prayer intentions, and a worldwide church directory.');
+      }
       const nextLabel = currentLang === 'fr' ? 'EN' : 'FR';
       const nextAria = currentLang === 'fr' ? 'Switch to English' : 'Passer en français';
       langSwitchHome.textContent = nextLabel;
